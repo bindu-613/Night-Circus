@@ -40,7 +40,7 @@ A portfolio website for a fictional café, **The Night Circus**. It opens on a l
 ## 3. What are we building this with?
 
 - **Frontend:** React (built with Vite), with HTML and CSS
-- **Glass shatter:** drawn on a 2D canvas. It looks convincing without the weight of a 3D library and runs smoothly on phones. Can be upgraded later if needed.
+- **Glass shatter:** the real landing page is cut into shard shapes with CSS `clip-path` and animated with the browser's Web Animations API. It matches the page exactly (a canvas would have to redraw the text), needs no 3D library, and runs smoothly on phones.
 - **Menu content:** a local JSON file (`menu.json`) of categories and items, edited by hand
 - **Hosting:** Render, as a static site
 

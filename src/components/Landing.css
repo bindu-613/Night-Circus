@@ -111,6 +111,16 @@
   to   { opacity: 1; }
 }
 
+/* Still copy used inside the shards: no arrival or breathing animation */
+.landing--frozen .wordmark > *,
+.landing--frozen .landing__enter {
+  animation: none;
+}
+
+.landing--frozen .landing__enter {
+  opacity: 0.75;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wordmark > *,
   .landing__enter {

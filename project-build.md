@@ -53,7 +53,7 @@ Content comes from `cafe-menu.md`. Images come later, so each item uses a styled
 **Done when:** the effect looks smooth while swiping and while using the arrows.
 
 ## Stage 8: Glass shatter
-- When the landing page is clicked, draw it on a 2D canvas and break it into shards that fall away to show the categories.
+- When the landing page is clicked, cut it into glass shards (CSS `clip-path`) that crack from the click point and fall away to show the categories.
 - If the visitor's device is set to reduce motion, use a simple fade instead.
 
 **Done when:** the shatter plays smoothly on a laptop and a phone, and the fade works when reduced motion is on.

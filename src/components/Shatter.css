@@ -1,0 +1,50 @@
+/* Sits over the categories screen while the glass falls away */
+.shatter {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Each shard is only as big as its own piece, so phones aren't asked to
+   move dozens of full-screen layers. */
+.shard {
+  position: absolute;
+  overflow: hidden;
+  will-change: transform, opacity;
+  backface-visibility: visible;
+}
+
+.shatter__scene {
+  position: absolute;
+}
+
+.shatter__scene > .landing {
+  height: 100%;
+}
+
+/* The crack: a frost-white hairline along each shard's edge */
+.shard__edge {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  opacity: 0;
+}
+
+.shard__edge polygon {
+  fill: rgb(255 255 255 / 0.03);
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 1.5;
+  stroke-linejoin: bevel;
+}
+
+/* Starlight flash at the point of impact */
+.shatter__flash {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.85) 0%, rgb(242 238 230 / 0.25) 30%, transparent 65%);
+}
