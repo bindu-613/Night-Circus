@@ -1,0 +1,122 @@
+/* Ground: Tent Canvas with a soft Witching Violet glow at the edges */
+.landing {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  background:
+    radial-gradient(ellipse at center, transparent 45%, var(--nc-witching-violet) 130%),
+    var(--nc-tent-canvas);
+}
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* "THE": Cinzel, 18px, tracking 0.6em, Ash Silver */
+.wordmark__the {
+  margin: 0;
+  font-family: var(--nc-font-label);
+  font-size: 18px;
+  letter-spacing: 0.6em;
+  padding-left: 0.6em; /* balances the trailing tracking so it stays centred */
+  text-transform: uppercase;
+  color: var(--nc-ash-silver);
+}
+
+/* "Night Circus": Cormorant Garamond Italic 400, ~96px, Moonlit Ivory */
+.wordmark__name {
+  margin: 0.1em 0 0.15em;
+  font-family: var(--nc-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3.5rem, 12vw, 6rem);
+  line-height: 1;
+  color: var(--nc-moonlit-ivory);
+}
+
+/* Divider: two 70px brass hairlines around the spider lily */
+.wordmark__divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.wordmark__rule {
+  display: block;
+  width: 70px;
+  height: 1px;
+  background: var(--nc-clockwork-brass);
+}
+
+/* "LE CIRQUE DES RÊVES": Cinzel, 14px, tracking 0.42em, Clockwork Brass */
+.wordmark__sub {
+  margin: 0.9rem 0 0;
+  font-family: var(--nc-font-label);
+  font-size: clamp(11px, 3.4vw, 14px);
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  text-transform: uppercase;
+  color: var(--nc-clockwork-brass);
+}
+
+/* "Step inside": a quiet prompt that breathes */
+.landing__enter {
+  font-family: var(--nc-font-label);
+  font-size: 13px;
+  letter-spacing: 0.35em;
+  padding: 0.75rem 1rem 0.75rem calc(1rem + 0.35em);
+  text-transform: uppercase;
+  color: var(--nc-ash-silver);
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  animation: nc-breathe 4s ease-in-out infinite;
+}
+
+.landing__enter:hover {
+  color: var(--nc-moonlit-ivory);
+}
+
+.landing__enter:focus-visible {
+  outline: none;
+  border-color: var(--nc-clockwork-brass);
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes nc-breathe {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+/* Gentle fade-in of the wordmark on arrival */
+.wordmark > * {
+  animation: nc-arrive 1.6s ease-out both;
+}
+.wordmark > :nth-child(2) { animation-delay: 0.2s; }
+.wordmark > :nth-child(3) { animation-delay: 0.5s; }
+.wordmark > :nth-child(4) { animation-delay: 0.7s; }
+
+@keyframes nc-arrive {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark > *,
+  .landing__enter {
+    animation: none;
+  }
+  .landing__enter {
+    opacity: 1;
+  }
+}
