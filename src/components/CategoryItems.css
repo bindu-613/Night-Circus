@@ -1,0 +1,71 @@
+.category-items {
+  min-height: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 5rem;
+}
+
+/* "← All tents" */
+.back-button {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  font-size: 12px;
+  color: var(--nc-ash-silver);
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.back-button:hover {
+  color: var(--nc-moonlit-ivory);
+}
+
+.back-button:focus-visible {
+  outline: none;
+  padding-left: 0.75rem;
+  border-color: var(--nc-clockwork-brass);
+}
+
+.category-items__header {
+  margin: 2.5rem 0 2rem;
+  text-align: center;
+}
+
+.category-items__eyebrow {
+  margin: 0;
+  padding-left: 0.35em;
+  font-size: 12px;
+  color: var(--nc-clockwork-brass);
+}
+
+.category-items__title {
+  margin: 0.5rem 0 0;
+  font-family: var(--nc-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 8vw, 3.75rem);
+  line-height: 1.05;
+}
+
+.category-items__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.category-items__list li {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--nc-border);
+}
+
+.category-items__list h2 {
+  margin: 0;
+  font-family: var(--nc-font-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+}
+
+.category-items__list p {
+  margin: 0.25rem 0 0;
+  color: var(--nc-ash-silver);
+}

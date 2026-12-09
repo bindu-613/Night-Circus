@@ -1,46 +1,37 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import Landing from './components/Landing.jsx'
+import Categories from './components/Categories.jsx'
+import CategoryItems from './components/CategoryItems.jsx'
 import menu from './data/menu.json'
 
 export default function App() {
   const [entered, setEntered] = useState(false)
+  const [openCategoryId, setOpenCategoryId] = useState(null)
+  const [lastCategoryId, setLastCategoryId] = useState(null)
 
   if (!entered) {
     return <Landing onEnter={() => setEntered(true)} />
   }
 
-  return <MenuCheck />
-}
+  const openCategory = menu.categories.find((c) => c.id === openCategoryId)
 
-// Stage 2 placeholder: plain list of every item. Replaced in Stages 4–5.
-function MenuCheck() {
-  const headingRef = useRef(null)
-
-  // Move keyboard focus to the new screen after leaving the landing page
-  useEffect(() => {
-    headingRef.current?.focus()
-  }, [])
+  if (openCategory) {
+    return (
+      <CategoryItems
+        category={openCategory}
+        onBack={() => {
+          setLastCategoryId(openCategory.id)
+          setOpenCategoryId(null)
+        }}
+      />
+    )
+  }
 
   return (
-    <main className="menu-check">
-      <h1 ref={headingRef} tabIndex={-1} className="visually-hidden">
-        The menu
-      </h1>
-      {menu.categories.map((category) => (
-        <section key={category.id}>
-          <h2>
-            {category.numeral}. {category.name}
-          </h2>
-          <p className="subtitle">{category.subtitle}</p>
-          <ol>
-            {category.items.map((item) => (
-              <li key={item.id}>
-                <strong>{item.name}</strong>: {item.description}
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
-    </main>
+    <Categories
+      categories={menu.categories}
+      onChoose={setOpenCategoryId}
+      returnFocusId={lastCategoryId}
+    />
   )
 }

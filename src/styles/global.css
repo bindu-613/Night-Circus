@@ -33,36 +33,15 @@ body {
   border: 0;
 }
 
-/* Stage 2 check — replaced in Stages 4–5 */
-.menu-check {
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: 3rem 1.5rem;
+/* Headings that receive focus on screen change shouldn't show a ring */
+[tabindex='-1']:focus {
+  outline: none;
 }
 
-.menu-check h2 {
-  font-family: var(--nc-font-display);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 2.25rem;
-  margin: 2.5rem 0 0;
-}
-
-.menu-check .subtitle {
+/* Small tracked Cinzel label, used for eyebrows and buttons */
+.nc-label {
   font-family: var(--nc-font-label);
-  letter-spacing: 0.3em;
+  font-size: 13px;
+  letter-spacing: 0.35em;
   text-transform: uppercase;
-  font-size: 0.8rem;
-  color: var(--nc-accent);
-  margin: 0.25rem 0 1rem;
-}
-
-.menu-check li {
-  margin-bottom: 0.5rem;
-  color: var(--nc-text-muted);
-}
-
-.menu-check li strong {
-  color: var(--nc-text);
-  font-weight: 400;
 }

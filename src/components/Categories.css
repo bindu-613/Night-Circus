@@ -1,0 +1,133 @@
+.categories {
+  min-height: 100%;
+  padding: 4rem 1.5rem 5rem;
+  background:
+    radial-gradient(ellipse at top, var(--nc-witching-violet) -20%, transparent 60%),
+    var(--nc-midnight-ink);
+}
+
+/* Header */
+.categories__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.categories__eyebrow {
+  margin: 0;
+  padding-left: 0.35em;
+  color: var(--nc-clockwork-brass);
+}
+
+.categories__title {
+  margin: 0.75rem 0 0;
+  font-family: var(--nc-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  line-height: 1.05;
+}
+
+.categories__divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.25rem 0 1rem;
+}
+
+.categories__divider span {
+  width: 56px;
+  height: 1px;
+  background: var(--nc-clockwork-brass);
+}
+
+.categories__whisper {
+  margin: 0;
+  font-style: italic;
+  color: var(--nc-ash-silver);
+}
+
+/* List of tents, separated by brass hairlines */
+.categories__list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 36rem;
+  border-top: 1px solid rgb(176 141 87 / 0.35);
+}
+
+.categories__list li {
+  border-bottom: 1px solid rgb(176 141 87 / 0.35);
+}
+
+.category {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  grid-template-areas:
+    'numeral name'
+    'numeral subtitle';
+  align-items: baseline;
+  column-gap: 1rem;
+  padding: 1.4rem 0.75rem;
+  text-align: left;
+  color: var(--nc-moonlit-ivory);
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.4s ease;
+}
+
+.category__numeral {
+  grid-area: numeral;
+  align-self: center;
+  font-family: var(--nc-font-label);
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-align: center;
+  color: var(--nc-clockwork-brass);
+}
+
+.category__name {
+  grid-area: name;
+  font-family: var(--nc-font-display);
+  font-style: italic;
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  line-height: 1.1;
+  transition: transform 0.4s ease, color 0.4s ease;
+}
+
+.category__subtitle {
+  grid-area: subtitle;
+  margin-top: 0.35rem;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--nc-ash-silver);
+}
+
+/* Hover and keyboard focus: a little lamplight */
+.category:hover,
+.category:focus-visible {
+  background-color: rgb(26 26 31 / 0.8);
+}
+
+.category:hover .category__name,
+.category:focus-visible .category__name {
+  transform: translateX(0.4rem);
+}
+
+.category:focus-visible {
+  outline: none;
+  border-color: var(--nc-clockwork-brass);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category,
+  .category__name {
+    transition: none;
+  }
+  .category:hover .category__name,
+  .category:focus-visible .category__name {
+    transform: none;
+  }
+}
