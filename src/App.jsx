@@ -3,6 +3,7 @@ import Landing from './components/Landing.jsx'
 import Categories from './components/Categories.jsx'
 import CategoryItems from './components/CategoryItems.jsx'
 import Shatter from './components/Shatter.jsx'
+import Footer from './components/Footer.jsx'
 import menu from './data/menu.json'
 
 export default function App() {
@@ -37,11 +38,14 @@ export default function App() {
       }}
     />
   ) : (
-    <Categories
-      categories={menu.categories}
-      onChoose={setOpenCategoryId}
-      returnFocusId={lastCategoryId}
-    />
+    <>
+      <Categories
+        categories={menu.categories}
+        onChoose={setOpenCategoryId}
+        returnFocusId={lastCategoryId}
+      />
+      <Footer />
+    </>
   )
 
   return (

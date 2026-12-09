@@ -1,0 +1,111 @@
+.site-footer {
+  padding: 3.5rem 1.5rem 2.5rem;
+  color: var(--nc-ash-silver);
+  background: var(--nc-midnight-ink);
+  border-top: 1px solid rgb(176 141 87 / 0.35);
+  font-size: 16px;
+}
+
+/* Phones: one column, centred */
+.site-footer__columns {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 60rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.site-footer p,
+.site-footer address {
+  margin: 0.2rem 0 0;
+  font-style: normal;
+}
+
+.site-footer__label {
+  margin: 0 0 0.75rem;
+  padding-left: 0.35em;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--nc-clockwork-brass);
+}
+
+.site-footer__lead {
+  font-family: var(--nc-font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--nc-moonlit-ivory);
+}
+
+.site-footer__note {
+  margin-top: 0.6rem !important;
+  font-style: italic;
+  color: var(--nc-candle-smoke);
+}
+
+.site-footer a {
+  color: var(--nc-moonlit-ivory);
+  text-decoration: underline;
+  text-decoration-color: rgb(176 141 87 / 0.6);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.3s ease;
+}
+
+.site-footer a:hover {
+  text-decoration-color: var(--nc-clockwork-brass);
+}
+
+.site-footer a:focus-visible {
+  outline: 1px solid var(--nc-clockwork-brass);
+  outline-offset: 3px;
+}
+
+.site-footer__socials {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+}
+
+.site-footer__socials li + li {
+  margin-top: 0.2rem;
+}
+
+.site-footer__social-name {
+  color: var(--nc-candle-smoke);
+}
+
+.site-footer__social-name::after {
+  content: ':';
+}
+
+/* The ticket stub at the very bottom */
+.site-footer__ticket {
+  max-width: 60rem;
+  margin: 3rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--nc-border);
+  text-align: center;
+  color: var(--nc-candle-smoke);
+}
+
+.site-footer__ticket .nc-label {
+  padding-left: 0.35em;
+  font-size: 11px;
+}
+
+.site-footer__disclaimer {
+  margin-top: 0.5rem !important;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* Wider screens: three columns side by side */
+@media (min-width: 760px) {
+  .site-footer__columns {
+    grid-template-columns: repeat(3, 1fr);
+    text-align: left;
+  }
+
+  .site-footer__label {
+    padding-left: 0;
+  }
+}

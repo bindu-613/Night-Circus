@@ -1,0 +1,18 @@
+{
+  "hours": {
+    "headline": "Opens at nightfall · Closes at dawn",
+    "detail": "Nightly, 7 pm until 4 am",
+    "note": "The final hour belongs to the Dawn Closing Cup."
+  },
+  "location": {
+    "lines": ["The field beyond the old rail yard", "Look for the striped tents"],
+    "note": "Follow the lanterns once the sun is down."
+  },
+  "contact": {
+    "email": "hello@example.com"
+  },
+  "socials": [
+    { "name": "Instagram", "handle": "@lecirquedesreves", "url": null },
+    { "name": "TikTok", "handle": "@thenightcircuscafe", "url": null }
+  ]
+}
