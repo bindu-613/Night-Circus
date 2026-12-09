@@ -10,8 +10,8 @@
           "id": "the-midnight-ink",
           "name": "The Midnight Ink",
           "description": "A double espresso, black as the sky over the tents.",
-          "price": null,
-          "image": null
+          "price": "$7",
+          "image": "/images/menu/Midnight-Ink.jpg"
         },
         {
           "id": "clockwork-cortado",
