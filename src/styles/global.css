@@ -20,19 +20,36 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Stage 1 check — replaced in Stage 3 */
-.stage-one {
-  min-height: 100%;
-  display: grid;
-  place-items: center;
-  padding: 2rem;
-  text-align: center;
+/* Stage 2 check — replaced in Stages 3–5 */
+.menu-check {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
 }
 
-.stage-one h1 {
+.menu-check h2 {
   font-family: var(--nc-font-display);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  margin: 0;
+  font-size: 2.25rem;
+  margin: 2.5rem 0 0;
+}
+
+.menu-check .subtitle {
+  font-family: var(--nc-font-label);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: var(--nc-accent);
+  margin: 0.25rem 0 1rem;
+}
+
+.menu-check li {
+  margin-bottom: 0.5rem;
+  color: var(--nc-text-muted);
+}
+
+.menu-check li strong {
+  color: var(--nc-text);
+  font-weight: 400;
 }

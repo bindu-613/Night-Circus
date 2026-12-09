@@ -1,0 +1,184 @@
+{
+  "categories": [
+    {
+      "id": "nightfall-brews",
+      "numeral": "I",
+      "name": "Nightfall Brews",
+      "subtitle": "Hot coffee & tea",
+      "items": [
+        {
+          "id": "the-midnight-ink",
+          "name": "The Midnight Ink",
+          "description": "A double espresso, black as the sky over the tents.",
+          "price": null,
+          "image": null
+        },
+        {
+          "id": "clockwork-cortado",
+          "name": "Clockwork Cortado",
+          "description": "A cortado with brown butter and a pinch of sea salt, served with a brass spoon.",
+          "price": null,
+          "image": null
+        },
+        {
+          "id": "bonfire-latte",
+          "name": "Bonfire Latte",
+          "description": "A smoked-caramel latte with a dusting of charred cinnamon.",
+          "price": null,
+          "image": null
+        },
+        {
+          "id": "witching-hour-chai",
+          "name": "Witching Hour Chai",
+          "description": "A black-tea chai with clove and star anise, plus a quiet swirl of blackcurrant.",
+          "price": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "the-ice-garden",
+      "numeral": "II",
+      "name": "The Ice Garden",
+      "subtitle": "Cold drinks",
+      "items": [
+        {
+          "id": "frostbound-cold-brew",
+          "name": "Frostbound Cold Brew",
+          "description": "Cold brew poured over clear ice with silvery vanilla cream.",
+          "price": null,
+          "image": null
+        },
+        {
+          "id": "starlight-tonic",
+          "name": "Starlight Tonic",
+          "description": "Espresso over tonic water with a twist of white grapefruit.",
+          "price": null,
+          "image": null
+        },
+        {
+          "id": "spider-lily-soda",
+          "name": "Spider Lily Soda",
+          "description": "A hibiscus and pomegranate soda, the menu's only red drink.",
+          "price": null,
+          "image": null
+        },
+        {
+          "id": "ghost-of-a-milkshake",
+          "name": "Ghost of a Milkshake",
+          "description": "A pale vanilla-bean shake with a ring of meringue around the rim.",
+          "price": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "the-bake-tent",
+      "numeral": "III",
+      "name": "The Bake Tent",
+      "subtitle": "Pastries & sweets",
+      "items": [
+        {
+          "id": "striped-tent-shortbread",
+          "name": "Striped Tent Shortbread",
+          "description": "Black cocoa and butter shortbread in alternating stripes.",
+          "price": null,
+          "image": null
+        },
+        {
+          "id": "candle-wax-madeleines",
+          "name": "Candle Wax Madeleines",
+          "description": "Honey-and-browned-butter madeleines, still warm.",
+          "price": null,
+          "image": null
+        },
+        {
+          "id": "the-wishing-tree-tart",
+          "name": "The Wishing Tree Tart",
+          "description": "A spiced apple tart topped with a brûléed crust.",
+          "price": null,
+          "image": null
+        },
+        {
+          "id": "dried-blood-velvet-cake",
+          "name": "Dried Blood Velvet Cake",
+          "description": "A dark cherry and black cocoa cake with bone-white frosting.",
+          "price": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "midnight-fare",
+      "numeral": "IV",
+      "name": "Midnight Fare",
+      "subtitle": "Savoury",
+      "items": [
+        {
+          "id": "the-fortune-tellers-toast",
+          "name": "The Fortune Teller's Toast",
+          "description": "Sourdough with whipped feta, fig and black pepper honey.",
+          "price": null,
+          "image": null
+        },
+        {
+          "id": "grave-moss-sandwich",
+          "name": "Grave Moss Sandwich",
+          "description": "Pesto, roasted courgette and mozzarella on charcoal bread.",
+          "price": null,
+          "image": null
+        },
+        {
+          "id": "lamplighters-pie",
+          "name": "Lamplighter's Pie",
+          "description": "A mushroom and thyme pot pie with a gilded crust.",
+          "price": null,
+          "image": null
+        },
+        {
+          "id": "the-contortionist",
+          "name": "The Contortionist",
+          "description": "A cheese-and-onion twisted pretzel with dark mustard.",
+          "price": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "omens-and-curiosities",
+      "numeral": "V",
+      "name": "Omens & Curiosities",
+      "subtitle": "Signatures & small things",
+      "items": [
+        {
+          "id": "admit-one",
+          "name": "Admit One",
+          "description": "A tasting flight of three mini drinks, served with a numbered paper ticket.",
+          "price": null,
+          "image": null
+        },
+        {
+          "id": "the-mirror-that-answers-late",
+          "name": "The Mirror That Answers Late",
+          "description": "A black sesame latte that slowly turns grey as the milk settles.",
+          "price": null,
+          "image": null
+        },
+        {
+          "id": "threshold-truffles",
+          "name": "Threshold Truffles",
+          "description": "Dark chocolate truffles, with one hidden chilli truffle in every box.",
+          "price": null,
+          "image": null
+        },
+        {
+          "id": "dawn-closing-cup",
+          "name": "Dawn Closing Cup",
+          "description": "A last-order hot chocolate, served only in the final hour before close.",
+          "price": null,
+          "image": null
+        }
+      ]
+    }
+  ]
+}
