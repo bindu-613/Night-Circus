@@ -3,19 +3,23 @@
   height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse at bottom, var(--nc-witching-violet) -30%, transparent 55%),
-    var(--nc-midnight-ink);
+    radial-gradient(ellipse at center, var(--nc-witching-violet) -10%, transparent 60%),
+    var(--nc-tent-canvas);
 }
 
-.category-items__top {
+/* "← All tents" on the left, the count on the right */
+.category-items__bar {
   flex: none;
-  padding: 1.25rem 1.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px clamp(20px, 3vw, 40px) 0;
 }
 
-/* "← All tents" */
 .back-button {
-  padding: 0.6rem 0.75rem 0.6rem 0;
+  padding: 8px 0.75rem 8px 0;
   font-size: 12px;
   color: var(--nc-ash-silver);
   background: none;
@@ -34,8 +38,16 @@
   border-color: var(--nc-clockwork-brass);
 }
 
+.category-items__count {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--nc-candle-smoke);
+}
+
 .category-items__header {
-  margin: 0.75rem 0 0;
+  flex: none;
+  padding: 8px 20px 0;
   text-align: center;
 }
 
@@ -47,181 +59,170 @@
 }
 
 .category-items__title {
-  margin: 0.35rem 0 0;
+  margin: 6px 0 0;
   font-family: var(--nc-font-display);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(2rem, 6vw, 3rem);
+  font-size: clamp(34px, 4vw, 48px);
   line-height: 1.05;
+  text-wrap: balance;
 }
 
 /* ---------- Gallery ---------- */
 
-/* Holds the gallery and the arrows that sit on its edges */
-.gallery-frame {
+.gallery {
   position: relative;
   flex: 1;
   min-height: 0;
-  display: flex;
-}
-
-/* Panels are narrower than the screen, so the item you just passed
-   stays in view at the left edge, faded into the dark. */
-.gallery {
-  --panel-width: 84%;
-
-  position: relative; /* panels measure their position from here */
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  /* lets the first and last panels sit in the centre too */
-  padding-inline: calc((100% - var(--panel-width)) / 2);
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: rgb(176 141 87 / 0.5) transparent;
-  border: 1px solid transparent;
+  overflow: hidden;
+  touch-action: pan-y; /* sideways swipes are ours; vertical scrolls are the browser's */
 }
 
 .gallery:focus-visible {
-  outline: none;
-  border-color: rgb(176 141 87 / 0.6);
+  outline: 1px solid var(--nc-clockwork-brass);
+  outline-offset: -6px;
 }
 
-.panel {
-  flex: 0 0 var(--panel-width);
-  scroll-snap-align: center;
-  scroll-snap-stop: always; /* one item per swipe */
+/* All the tickets in a row, slid along to the current one */
+.gallery__track {
   display: flex;
-  padding: 1.5rem 1rem;
-  overflow-y: auto; /* very short screens: scroll the panel, never clip it */
+  align-items: center;
+  height: 100%;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* Translucency: --fade is set from the scroll position in CategoryItems.jsx.
-   1 = in view, falling towards 0.18 as the item is left behind. */
-.panel__inner {
-  opacity: var(--fade, 1);
-  will-change: opacity;
-}
+/* ---------- Ticket ---------- */
 
-/* Any item other than the current one can be clicked to bring it forward */
-.panel--away {
+.ticket {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  max-height: calc(100% - 24px);
+  overflow: hidden;
+  color: var(--nc-midnight-ink);
+  background: var(--nc-moonlit-ivory);
+  box-shadow: 0 30px 70px rgb(0 0 0 / 0.55);
   cursor: pointer;
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.9s;
 }
 
-.panel > .panel__inner {
-  margin: auto; /* centres without cutting off the top when content overflows */
+.ticket--current {
+  cursor: default;
 }
 
-/* Phones: picture above, words below */
-.panel__inner {
+/* Tickets waiting ahead lean a little; ones you've passed fade into the dark */
+.ticket--ahead { opacity: 0.6; }
+.ticket--past  { opacity: 0.22; }
+.ticket--lean-left:not(.ticket--current)  { transform: rotate(-2.6deg); }
+.ticket--lean-right:not(.ticket--current) { transform: rotate(2.2deg); }
+
+.ticket__picture {
+  position: relative;
+  flex: 1 1 220px;
+  min-height: clamp(160px, 30vh, 320px);
+  margin: 12px;
+  border: 1px solid rgb(11 11 15 / 0.15);
+}
+
+.ticket__text {
+  flex: 1.4 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(18px, 3vw, 34px) clamp(18px, 2.4vw, 28px);
+}
+
+.ticket__text p {
+  margin: 0;
+}
+
+.ticket__issuer,
+.ticket__serial {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  color: var(--nc-bonfire-smoke);
+}
+
+.ticket__name {
+  margin: 0;
+  font-family: var(--nc-font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.05;
+}
+
+.ticket__description {
+  font-size: 17px;
+  line-height: 1.45;
+  color: #3a3833;
+  text-wrap: pretty;
+}
+
+.ticket__serial {
+  margin-top: auto !important;
+  padding-top: 10px;
+  letter-spacing: 0.3em;
+}
+
+/* The tear-off stub, behind a dashed perforation */
+.ticket__stub {
+  flex: 1 0 110px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
-  max-width: 26rem;
-  text-align: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 18px;
+  border-left: 2px dashed rgb(11 11 15 / 0.28);
 }
 
-.panel__text {
-  max-width: 24rem;
+.gallery--phone .ticket__stub {
+  border-left: none;
+  border-top: 2px dashed rgb(11 11 15 / 0.28);
 }
 
-.panel__count {
+.ticket__admit {
+  font-family: var(--nc-font-display);
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.ticket__one {
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  padding-left: 0.4em;
+}
+
+.ticket__price {
+  margin-top: 6px;
+  font-family: var(--nc-font-label);
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: var(--nc-bonfire-smoke);
+}
+
+/* ---------- Hint ---------- */
+
+.category-items__hint {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-  padding-left: 0.35em;
-  font-size: 11px;
-  color: var(--nc-clockwork-brass);
-}
-
-.panel__count-total {
+  padding: 0 0 22px;
+  font-style: italic;
+  font-size: 15px;
   color: var(--nc-candle-smoke);
 }
 
-.panel__name {
-  margin: 0.4rem 0 0;
-  font-family: var(--nc-font-display);
-  font-weight: 400;
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  line-height: 1.1;
-}
-
-.panel__description {
-  margin: 0.6rem 0 0;
-  color: var(--nc-ash-silver);
-}
-
-.panel__price {
-  margin: 0.9rem 0 0;
-  font-family: var(--nc-font-label);
-  letter-spacing: 0.15em;
-  color: var(--nc-clockwork-brass);
-}
-
-/* Tablets and up: a narrower panel leaves more of the past item showing */
-@media (min-width: 700px) {
-  .gallery {
-    --panel-width: 74%;
-  }
-}
-
-/* Wider screens: picture beside the words, like a catalogue spread */
-@media (min-width: 1000px) {
-  .panel__inner {
-    flex-direction: row;
-    gap: 3.5rem;
-    max-width: 56rem;
-    text-align: left;
-  }
-
-  .panel__count {
-    padding-left: 0;
-  }
-}
-
-/* Phones turned sideways: too short to stack, so sit side by side */
-@media (orientation: landscape) and (max-height: 520px) {
-  .category-items__top {
-    padding-top: 0.5rem;
-  }
-
-  .category-items__header {
-    margin-top: 0;
-  }
-
-  .category-items__title {
-    font-size: 1.75rem;
-  }
-
-  .panel {
-    padding-block: 0.75rem;
-  }
-
-  .panel__inner {
-    flex-direction: row;
-    gap: 1.75rem;
-    max-width: 40rem;
-    text-align: left;
-  }
-
-  .panel__count {
-    padding-left: 0;
-  }
-
-  .panel__name {
-    font-size: 1.6rem;
-  }
-
-  .panel .item-image {
-    height: min(58dvh, 16rem);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .gallery {
-    scroll-behavior: auto;
+  .gallery__track,
+  .ticket {
+    transition: none;
   }
 }

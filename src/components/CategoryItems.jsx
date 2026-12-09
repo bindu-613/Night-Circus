@@ -1,107 +1,46 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import useFocusOnMount from '../hooks/useFocusOnMount.js'
 import ItemImage from './ItemImage.jsx'
 import GalleryArrow from './GalleryArrow.jsx'
+import SpiderLily from './SpiderLily.jsx'
 import './CategoryItems.css'
 
-// How faded an item gets once you've fully moved past it (0 = gone, 1 = solid).
-const MIN_FADE = 0.18
+const GAP = 36 // space between tickets, in px
+const SWIPE = 40 // how far a swipe must travel to count, in px
+const PHONE = 600 // narrower than this, tickets stack and arrows hide
 
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
+const pad = (n) => String(n).padStart(2, '0')
 
-// The scroll position that puts panel `i` in the centre of the gallery.
-function scrollPositionFor(gallery, i) {
-  const panel = gallery.children[i]
-  return panel.offsetLeft - (gallery.clientWidth - panel.offsetWidth) / 2
-}
-
-// Which panel is closest to the centre of the gallery right now.
-function nearestPanel(gallery) {
-  const viewCentre = gallery.scrollLeft + gallery.clientWidth / 2
-  let nearest = 0
-  let smallest = Infinity
-  Array.from(gallery.children).forEach((panel, i) => {
-    const distance = Math.abs(panel.offsetLeft + panel.offsetWidth / 2 - viewCentre)
-    if (distance < smallest) {
-      smallest = distance
-      nearest = i
-    }
-  })
-  return nearest
-}
-
-// One category's items as a horizontal, catalogue-style gallery:
-// one full-width panel per item, snapping into place as you swipe.
-// On laptops, brass arrows sit on each edge; arrow keys work everywhere.
-export default function CategoryItems({ category, onBack }) {
+// One category's items as a row of admission tickets that slides sideways.
+// The current ticket sits straight in the centre; the ones you've passed
+// fade into the dark, and the ones ahead lean a little, waiting.
+// Arrows on laptops, swipes on phones, arrow keys everywhere.
+// `number` is the category's position in the menu, for the ticket numbers.
+export default function CategoryItems({ category, number, onBack }) {
   const headingRef = useFocusOnMount()
-  const galleryRef = useRef(null)
+  const frameRef = useRef(null)
   const indexRef = useRef(0)
-  const settleTimer = useRef(null)
+  const swipeStart = useRef(null)
   const [index, setIndex] = useState(0)
+  const [width, setWidth] = useState(() => window.innerWidth)
   const total = category.items.length
 
-  const fadeFrame = useRef(null)
-
-  const showIndex = (i) => {
-    indexRef.current = i
-    setIndex(i)
-  }
-
-  // Scroll to an item. Updates the index straight away, so repeated
-  // presses during a smooth scroll keep counting from the right place.
   const goTo = useCallback(
     (i) => {
-      const gallery = galleryRef.current
-      if (!gallery) return
       const target = Math.max(0, Math.min(total - 1, i))
-      showIndex(target)
-      gallery.scrollTo({ left: scrollPositionFor(gallery, target) })
+      indexRef.current = target
+      setIndex(target)
     },
     [total],
   )
 
-  // Fade each item you've moved past. Runs once per frame while scrolling,
-  // so it follows your finger or the arrow's glide exactly.
-  const updateFades = useCallback(() => {
-    fadeFrame.current = null
-    const gallery = galleryRef.current
-    if (!gallery) return
-    const viewCentre = gallery.scrollLeft + gallery.clientWidth / 2
-    for (const panel of gallery.children) {
-      const panelCentre = panel.offsetLeft + panel.offsetWidth / 2
-      // how many panel-widths this item sits to the left of centre
-      const passed = (viewCentre - panelCentre) / panel.offsetWidth
-      const fade = 1 - (1 - MIN_FADE) * clamp(passed, 0, 1)
-      panel.style.setProperty('--fade', fade.toFixed(3))
-    }
+  // The tickets are sized from the gallery's width
+  useLayoutEffect(() => {
+    const measure = () => setWidth(frameRef.current?.clientWidth || window.innerWidth)
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
   }, [])
-
-  const handleScroll = () => {
-    if (fadeFrame.current === null) {
-      fadeFrame.current = requestAnimationFrame(updateFades)
-    }
-
-    // After a swipe or trackpad scroll settles, work out which item is showing.
-    clearTimeout(settleTimer.current)
-    settleTimer.current = setTimeout(() => {
-      const gallery = galleryRef.current
-      if (!gallery) return
-      const current = nearestPanel(gallery)
-      if (current !== indexRef.current) showIndex(current)
-    }, 120)
-  }
-
-  // Set the fades on arrival and whenever the window is resized.
-  useEffect(() => {
-    updateFades()
-    window.addEventListener('resize', updateFades)
-    return () => {
-      window.removeEventListener('resize', updateFades)
-      clearTimeout(settleTimer.current)
-      cancelAnimationFrame(fadeFrame.current)
-    }
-  }, [updateFades])
 
   // Left/right arrow keys (and Home/End) move between items; Escape goes back.
   useEffect(() => {
@@ -118,82 +57,113 @@ export default function CategoryItems({ category, onBack }) {
         End: total - 1,
       }
       if (!(event.key in moves)) return
-      event.preventDefault() // stop the browser's own small scroll
+      event.preventDefault()
       goTo(moves[event.key])
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [goTo, total, onBack])
 
+  const phone = width < PHONE
+  const ticketWidth = phone ? width * 0.84 : Math.min(width * 0.74, width - 200, 760)
+  const offset = (width - ticketWidth) / 2 - index * (ticketWidth + GAP)
   const current = category.items[index]
 
   return (
     <main className="category-items">
-      <div className="category-items__top">
+      <div className="category-items__bar">
         <button type="button" className="nc-label back-button" onClick={onBack}>
           <span aria-hidden="true">←</span> All tents
         </button>
-
-        <header className="category-items__header">
-          <p className="nc-label category-items__eyebrow">
-            {category.numeral} · {category.subtitle}
-          </p>
-          <h1 ref={headingRef} tabIndex={-1} className="category-items__title">
-            {category.name}
-          </h1>
-        </header>
+        <p className="nc-label category-items__count" aria-hidden="true">
+          {pad(index + 1)} / {pad(total)}
+        </p>
       </div>
 
-      <div className="gallery-frame">
-        <section
-          ref={galleryRef}
-          className="gallery"
-          aria-label={`${category.name}: ${total} items. Use the left and right arrow keys to move between them, and Escape to go back.`}
-          tabIndex={0}
-          onScroll={handleScroll}
-        >
-          {category.items.map((item, i) => (
-            <article
-              key={item.id}
-              className={i === index ? 'panel' : 'panel panel--away'}
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${total}`}
-              onClick={() => {
-                if (i !== indexRef.current) goTo(i)
-              }}
-            >
-              <div className="panel__inner">
-                <ItemImage item={item} />
+      <header className="category-items__header">
+        <p className="nc-label category-items__eyebrow">
+          {category.numeral} · {category.subtitle}
+        </p>
+        <h1 ref={headingRef} tabIndex={-1} className="category-items__title">
+          {category.name}
+        </h1>
+      </header>
 
-                <div className="panel__text">
-                  <p className="nc-label panel__count">
-                    {String(i + 1).padStart(2, '0')}
-                    <span className="panel__count-total"> / {String(total).padStart(2, '0')}</span>
-                  </p>
-                  <h2 className="panel__name">{item.name}</h2>
-                  <p className="panel__description">{item.description}</p>
-                  {item.price && <p className="panel__price">{item.price}</p>}
+      <section
+        ref={frameRef}
+        className={phone ? 'gallery gallery--phone' : 'gallery'}
+        aria-label={`${category.name}: ${total} items. Use the left and right arrow keys to move between them, and Escape to go back.`}
+        tabIndex={0}
+        onPointerDown={(e) => (swipeStart.current = e.clientX)}
+        onPointerUp={(e) => {
+          if (swipeStart.current === null) return
+          const dx = e.clientX - swipeStart.current
+          swipeStart.current = null
+          if (Math.abs(dx) > SWIPE) goTo(indexRef.current + (dx < 0 ? 1 : -1))
+        }}
+        onPointerCancel={() => (swipeStart.current = null)}
+      >
+        <div className="gallery__track" style={{ transform: `translateX(${offset}px)` }}>
+          {category.items.map((item, i) => {
+            const state = i === index ? 'current' : i < index ? 'past' : 'ahead'
+            return (
+              <article
+                key={item.id}
+                className={`ticket ticket--${state} ${i % 2 ? 'ticket--lean-right' : 'ticket--lean-left'}`}
+                style={{ width: ticketWidth, marginRight: GAP }}
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${total}`}
+                aria-hidden={i !== index}
+                onClick={() => {
+                  if (i !== indexRef.current) goTo(i)
+                }}
+              >
+                <div className="ticket__picture">
+                  <ItemImage item={item} fill />
                 </div>
-              </div>
-            </article>
-          ))}
-        </section>
 
-        <GalleryArrow
-          direction="previous"
-          atEnd={index === 0}
-          onClick={() => goTo(indexRef.current - 1)}
-        />
-        <GalleryArrow
-          direction="next"
-          atEnd={index === total - 1}
-          onClick={() => goTo(indexRef.current + 1)}
-        />
-      </div>
+                <div className="ticket__text">
+                  <p className="nc-label ticket__issuer" lang="fr">Le Cirque des Rêves</p>
+                  <h2 className="ticket__name">{item.name}</h2>
+                  <p className="ticket__description">{item.description}</p>
+                  <p className="nc-label ticket__serial">
+                    Dusk → Dawn · No. {pad(13 + number * total + i).padStart(4, '0')}
+                  </p>
+                </div>
+
+                <div className="ticket__stub">
+                  <span className="ticket__admit">Admit</span>
+                  <span className="nc-label ticket__one">One</span>
+                  {item.price ? (
+                    <span className="ticket__price">
+                      <span className="visually-hidden">Price: </span>
+                      {item.price}
+                    </span>
+                  ) : (
+                    <span className="ticket__price" aria-hidden="true">{pad(i + 1)}</span>
+                  )}
+                </div>
+              </article>
+            )
+          })}
+        </div>
+
+        {!phone && (
+          <>
+            <GalleryArrow direction="previous" atEnd={index === 0} onClick={() => goTo(indexRef.current - 1)} />
+            <GalleryArrow direction="next" atEnd={index === total - 1} onClick={() => goTo(indexRef.current + 1)} />
+          </>
+        )}
+      </section>
+
+      <p className="category-items__hint">
+        <SpiderLily size={22} />
+        {phone ? 'Swipe through the tickets' : 'Use the arrows, or the arrow keys'}
+      </p>
 
       {/* Tells screen-reader users which item is now showing */}
       <p className="visually-hidden" aria-live="polite">
-        {`${index + 1} of ${total}: ${current.name}`}
+        {`${index + 1} of ${total}: ${current.name}${current.price ? `, ${current.price}` : ''}`}
       </p>
     </main>
   )

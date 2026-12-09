@@ -37,3 +37,12 @@
   background: var(--nc-midnight-ink);
   border: 1px solid var(--nc-clockwork-brass);
 }
+
+/* Filling a frame, such as the picture window on a ticket */
+.item-image--fill {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  aspect-ratio: auto;
+  border: none;
+}

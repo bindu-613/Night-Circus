@@ -1,43 +1,117 @@
 .site-footer {
-  padding: 3.5rem 1.5rem 2.5rem;
+  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem) 2rem;
   color: var(--nc-ash-silver);
-  background: var(--nc-midnight-ink);
   border-top: 1px solid rgb(176 141 87 / 0.35);
   font-size: 16px;
+  line-height: 1.5;
+  background:
+    radial-gradient(ellipse at bottom left, var(--nc-witching-violet) -30%, transparent 60%),
+    var(--nc-midnight-ink);
 }
 
-/* Phones: one column, centred */
+/* Tonight's status on the left, details on the right; stacks on phones */
 .site-footer__columns {
-  display: grid;
-  gap: 2.5rem;
-  max-width: 60rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  max-width: 1140px;
   margin: 0 auto;
-  text-align: center;
+}
+
+.site-footer__tonight {
+  flex: 2 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.site-footer__side {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
 .site-footer p,
 .site-footer address {
-  margin: 0.2rem 0 0;
+  margin: 0;
   font-style: normal;
 }
 
 .site-footer__label {
-  margin: 0 0 0.75rem;
-  padding-left: 0.35em;
+  margin: 0 0 8px;
   font-size: 11px;
   font-weight: 400;
   color: var(--nc-clockwork-brass);
 }
 
-.site-footer__lead {
+.site-footer__tonight .site-footer__label {
+  margin: 0;
+}
+
+.site-footer__status {
   font-family: var(--nc-font-display);
   font-style: italic;
-  font-size: 1.35rem;
+  font-size: clamp(38px, 4.6vw, 60px);
+  line-height: 1;
   color: var(--nc-moonlit-ivory);
 }
 
+.site-footer__sub {
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+
+/* ---------- Dusk-to-dawn track ---------- */
+
+.night-track {
+  position: relative;
+  margin-top: 30px;
+  height: 1px;
+  background: rgb(176 141 87 / 0.5);
+}
+
+/* The final hour, when the Dawn Closing Cup pours */
+.night-track__last-hour {
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 11.1%;
+  height: 3px;
+  background: var(--nc-moonlit-ivory);
+}
+
+.night-track__marker {
+  position: absolute;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  transform: translateX(-50%) rotate(45deg);
+  border: 1px solid var(--nc-moonlit-ivory);
+  background: var(--nc-midnight-ink);
+  transition: left 0.6s;
+}
+
+.night-track__marker--lit {
+  box-shadow: 0 0 10px rgb(242 238 230 / 0.8);
+}
+
+.night-track__hours {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--nc-candle-smoke);
+}
+
+.night-track__close {
+  color: var(--nc-moonlit-ivory);
+}
+
+/* ---------- Details ---------- */
+
 .site-footer__note {
-  margin-top: 0.6rem !important;
+  margin-top: 6px !important;
   font-style: italic;
   color: var(--nc-candle-smoke);
 }
@@ -59,53 +133,72 @@
   outline-offset: 3px;
 }
 
+/* Handles on one line, separated by a dot */
 .site-footer__socials {
   list-style: none;
-  margin: 0.6rem 0 0;
+  margin: 0;
   padding: 0;
+  display: flex;
+  flex-wrap: wrap;
 }
 
-.site-footer__socials li + li {
-  margin-top: 0.2rem;
+.site-footer__socials li + li::before {
+  content: '·';
+  margin: 0 0.4em;
 }
 
-.site-footer__social-name {
-  color: var(--nc-candle-smoke);
-}
+/* ---------- The ticket stub at the very bottom ---------- */
 
-.site-footer__social-name::after {
-  content: ':';
-}
-
-/* The ticket stub at the very bottom */
 .site-footer__ticket {
-  max-width: 60rem;
-  margin: 3rem auto 0;
-  padding-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  max-width: 1140px;
+  margin: 48px auto 0;
+  padding-top: 20px;
   border-top: 1px dashed var(--nc-border);
-  text-align: center;
   color: var(--nc-candle-smoke);
 }
 
-.site-footer__ticket .nc-label {
-  padding-left: 0.35em;
+.site-footer__home {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
   font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--nc-candle-smoke);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.site-footer__home:hover {
+  color: var(--nc-moonlit-ivory);
+}
+
+.site-footer__home:focus-visible {
+  outline: 1px solid var(--nc-clockwork-brass);
+  outline-offset: 4px;
+}
+
+.site-footer__diamond {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1px solid var(--nc-clockwork-brass);
 }
 
 .site-footer__disclaimer {
-  margin-top: 0.5rem !important;
   font-size: 14px;
   font-style: italic;
 }
 
-/* Wider screens: three columns side by side */
-@media (min-width: 760px) {
-  .site-footer__columns {
-    grid-template-columns: repeat(3, 1fr);
-    text-align: left;
-  }
-
-  .site-footer__label {
-    padding-left: 0;
+@media (prefers-reduced-motion: reduce) {
+  .night-track__marker {
+    transition: none;
   }
 }

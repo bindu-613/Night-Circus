@@ -3,7 +3,10 @@ import SpiderLily from './SpiderLily.jsx'
 import useFocusOnMount from '../hooks/useFocusOnMount.js'
 import './Categories.css'
 
-// The five menu categories, presented as tents to choose between.
+// Peak heights, so the middle tent stands tallest
+const PEAKS = [0.78, 0.94, 1.12, 0.94, 0.78]
+
+// The five menu categories, presented as striped tents to choose between.
 // returnFocusId: the category just left, so focus goes back to its button.
 export default function Categories({ categories, onChoose, returnFocusId }) {
   const headingRef = useFocusOnMount()
@@ -28,20 +31,28 @@ export default function Categories({ categories, onChoose, returnFocusId }) {
         <p className="categories__whisper">Choose one, and step closer.</p>
       </header>
 
-      <ul className="categories__list">
-        {categories.map((category) => (
+      <ul className="tents">
+        {categories.map((category, i) => (
           <li key={category.id}>
             <button
               type="button"
-              className="category"
+              className="tent"
+              style={{ '--peak': PEAKS[i % PEAKS.length] }}
               ref={(el) => (buttonRefs.current[category.id] = el)}
               onClick={() => onChoose(category.id)}
             >
-              <span className="category__numeral" aria-hidden="true">
-                {category.numeral}
+              <span className="tent__roof" aria-hidden="true" />
+              <span className="tent__bunting" aria-hidden="true" />
+              <span className="tent__body">
+                <span className="tent__numeral" aria-hidden="true">
+                  {category.numeral}
+                </span>
+                <span className="tent__name">{category.name}</span>
+                <span className="nc-label tent__subtitle">{category.subtitle}</span>
+                <span className="nc-label tent__enter" aria-hidden="true">
+                  Enter →
+                </span>
               </span>
-              <span className="category__name">{category.name}</span>
-              <span className="nc-label category__subtitle">{category.subtitle}</span>
             </button>
           </li>
         ))}

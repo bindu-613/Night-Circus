@@ -162,14 +162,14 @@
           "name": "The Mirror That Answers Late",
           "description": "A black sesame latte that slowly turns grey as the milk settles.",
           "price": null,
-          "image": null
+          "image": "/images/menu/Mirror.jpg"
         },
         {
           "id": "threshold-truffles",
           "name": "Threshold Truffles",
           "description": "Dark chocolate truffles, with one hidden chilli truffle in every box.",
           "price": null,
-          "image": null
+          "image": "/images/menu/Truffles.jpg"
         },
         {
           "id": "dawn-closing-cup",

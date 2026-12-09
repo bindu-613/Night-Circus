@@ -20,6 +20,11 @@ export default function Shatter({ impact, onDone }) {
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
   const [size] = useState(() => ({ width: window.innerWidth, height: window.innerHeight }))
+  // The lamplight was where the glass was struck
+  const [light] = useState(() => ({
+    x: (impact.x / size.width) * 100,
+    y: (impact.y / size.height) * 100,
+  }))
   const [shards] = useState(() =>
     reduceMotion ? [] : fracture(impact, size.width, size.height),
   )
@@ -107,7 +112,7 @@ export default function Shatter({ impact, onDone }) {
   if (reduceMotion) {
     return (
       <div ref={rootRef} className="shatter" aria-hidden="true" inert>
-        <Scene width={size.width} height={size.height} />
+        <Scene width={size.width} height={size.height} light={light} />
       </div>
     )
   }
@@ -134,6 +139,7 @@ export default function Shatter({ impact, onDone }) {
               height={size.height}
               offsetX={shard.box.left}
               offsetY={shard.box.top}
+              light={light}
             />
             <svg className="shard__edge" width={shard.box.width} height={shard.box.height}>
               <polygon points={shard.points.map((p) => `${p.x},${p.y}`).join(' ')} />
@@ -147,10 +153,10 @@ export default function Shatter({ impact, onDone }) {
 }
 
 // A still copy of the landing page, shifted so the shard shows its own piece.
-function Scene({ width, height, offsetX = 0, offsetY = 0 }) {
+function Scene({ width, height, offsetX = 0, offsetY = 0, light }) {
   return (
     <div className="shatter__scene" style={{ width, height, left: -offsetX, top: -offsetY }}>
-      <Landing frozen />
+      <Landing frozen light={light} />
     </div>
   )
 }
