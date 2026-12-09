@@ -1,0 +1,32 @@
+/* The Night Circus — design tokens (from colour-palette.md and brand-identity.md) */
+:root {
+  /* Core */
+  --nc-midnight-ink:    #0B0B0F;
+  --nc-tent-canvas:     #1A1A1F;
+  --nc-moonlit-ivory:   #F2EEE6;
+  --nc-starlight:       #FFFFFF;
+  --nc-ash-silver:      #B9B4AC;
+  --nc-bonfire-smoke:   #6E6A66;
+  --nc-clockwork-brass: #B08D57;
+  --nc-spider-lily:     #A3101C;
+
+  /* The Haunting */
+  --nc-dried-blood:     #4A0A10;
+  --nc-witching-violet: #2B1F33;
+  --nc-grave-moss:      #3B4A32;
+  --nc-candle-smoke:    #8A8178;
+
+  /* Roles */
+  --nc-bg:         var(--nc-midnight-ink);
+  --nc-surface:    var(--nc-tent-canvas);
+  --nc-text:       var(--nc-moonlit-ivory);
+  --nc-text-muted: var(--nc-ash-silver);
+  --nc-accent:     var(--nc-clockwork-brass);
+  --nc-signal:     var(--nc-spider-lily);
+  --nc-border:     #2A2A30;
+
+  /* Type */
+  --nc-font-display: 'Cormorant Garamond', Georgia, serif;
+  --nc-font-label:   'Cinzel', serif;
+  --nc-font-body:    'EB Garamond', Georgia, serif;
+}
