@@ -57,9 +57,17 @@
 
 /* ---------- Gallery ---------- */
 
-.gallery {
+/* Holds the gallery and the arrows that sit on its edges */
+.gallery-frame {
+  position: relative;
   flex: 1;
   min-height: 0;
+  display: flex;
+}
+
+.gallery {
+  flex: 1;
+  min-width: 0;
   display: flex;
   overflow-x: auto;
   overflow-y: hidden;
@@ -145,6 +153,13 @@
 
   .panel__count {
     padding-left: 0;
+  }
+}
+
+/* Mouse or trackpad: leave room so the edge arrows never cover the item */
+@media (hover: hover) and (pointer: fine) {
+  .panel {
+    padding-inline: 6.5rem;
   }
 }
 

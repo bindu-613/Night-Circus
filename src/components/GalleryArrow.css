@@ -1,0 +1,98 @@
+/* Hidden by default; touch screens swipe instead */
+.gallery-arrow {
+  display: none;
+}
+
+/* Laptops and desktops: anything with a mouse or trackpad */
+@media (hover: hover) and (pointer: fine) {
+  .gallery-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: 0;
+    color: var(--nc-clockwork-brass);
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition:
+      color 0.4s ease,
+      opacity 0.4s ease,
+      filter 0.4s ease;
+  }
+
+  .gallery-arrow--previous {
+    left: 1rem;
+  }
+
+  .gallery-arrow--next {
+    right: 1rem;
+  }
+
+  .gallery-arrow svg {
+    width: 3.25rem;
+    height: auto;
+    overflow: visible;
+    transition: transform 0.4s ease;
+  }
+
+  .gallery-arrow path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .gallery-arrow circle {
+    fill: currentColor;
+  }
+
+  /* The next arrow is the same drawing, turned around */
+  .gallery-arrow--next svg {
+    transform: scaleX(-1);
+  }
+
+  /* Hover: warms to ivory with a soft lamplight glow, and leans the way it points */
+  .gallery-arrow:not([aria-disabled='true']):hover {
+    color: var(--nc-moonlit-ivory);
+    filter: drop-shadow(0 0 6px rgb(176 141 87 / 0.7));
+  }
+
+  .gallery-arrow--previous:not([aria-disabled='true']):hover svg {
+    transform: translateX(-4px);
+  }
+
+  .gallery-arrow--next:not([aria-disabled='true']):hover svg {
+    transform: scaleX(-1) translateX(-4px);
+  }
+
+  .gallery-arrow:focus-visible {
+    outline: none;
+    border-color: var(--nc-clockwork-brass);
+  }
+
+  /* At the first or last item: faded, like a candle gone out */
+  .gallery-arrow[aria-disabled='true'] {
+    opacity: 0.18;
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-arrow,
+  .gallery-arrow svg {
+    transition: none;
+  }
+  .gallery-arrow--previous:hover svg {
+    transform: none;
+  }
+  .gallery-arrow--next:hover svg {
+    transform: scaleX(-1);
+  }
+}
