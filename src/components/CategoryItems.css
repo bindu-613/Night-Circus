@@ -65,10 +65,17 @@
   display: flex;
 }
 
+/* Panels are narrower than the screen, so the item you just passed
+   stays in view at the left edge, faded into the dark. */
 .gallery {
+  --panel-width: 84%;
+
+  position: relative; /* panels measure their position from here */
   flex: 1;
   min-width: 0;
   display: flex;
+  /* lets the first and last panels sit in the centre too */
+  padding-inline: calc((100% - var(--panel-width)) / 2);
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -85,12 +92,24 @@
 }
 
 .panel {
-  flex: 0 0 100%;
-  scroll-snap-align: start;
+  flex: 0 0 var(--panel-width);
+  scroll-snap-align: center;
   scroll-snap-stop: always; /* one item per swipe */
   display: flex;
-  padding: 1.5rem;
+  padding: 1.5rem 1rem;
   overflow-y: auto; /* very short screens: scroll the panel, never clip it */
+}
+
+/* Translucency: --fade is set from the scroll position in CategoryItems.jsx.
+   1 = in view, falling towards 0.18 as the item is left behind. */
+.panel__inner {
+  opacity: var(--fade, 1);
+  will-change: opacity;
+}
+
+/* Any item other than the current one can be clicked to bring it forward */
+.panel--away {
+  cursor: pointer;
 }
 
 .panel > .panel__inner {
@@ -142,8 +161,15 @@
   color: var(--nc-clockwork-brass);
 }
 
+/* Tablets and up: a narrower panel leaves more of the past item showing */
+@media (min-width: 700px) {
+  .gallery {
+    --panel-width: 74%;
+  }
+}
+
 /* Wider screens: picture beside the words, like a catalogue spread */
-@media (min-width: 800px) {
+@media (min-width: 1000px) {
   .panel__inner {
     flex-direction: row;
     gap: 3.5rem;
@@ -153,13 +179,6 @@
 
   .panel__count {
     padding-left: 0;
-  }
-}
-
-/* Mouse or trackpad: leave room so the edge arrows never cover the item */
-@media (hover: hover) and (pointer: fine) {
-  .panel {
-    padding-inline: 6.5rem;
   }
 }
 

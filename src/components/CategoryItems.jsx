@@ -4,6 +4,32 @@ import ItemImage from './ItemImage.jsx'
 import GalleryArrow from './GalleryArrow.jsx'
 import './CategoryItems.css'
 
+// How faded an item gets once you've fully moved past it (0 = gone, 1 = solid).
+const MIN_FADE = 0.18
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
+
+// The scroll position that puts panel `i` in the centre of the gallery.
+function scrollPositionFor(gallery, i) {
+  const panel = gallery.children[i]
+  return panel.offsetLeft - (gallery.clientWidth - panel.offsetWidth) / 2
+}
+
+// Which panel is closest to the centre of the gallery right now.
+function nearestPanel(gallery) {
+  const viewCentre = gallery.scrollLeft + gallery.clientWidth / 2
+  let nearest = 0
+  let smallest = Infinity
+  Array.from(gallery.children).forEach((panel, i) => {
+    const distance = Math.abs(panel.offsetLeft + panel.offsetWidth / 2 - viewCentre)
+    if (distance < smallest) {
+      smallest = distance
+      nearest = i
+    }
+  })
+  return nearest
+}
+
 // One category's items as a horizontal, catalogue-style gallery:
 // one full-width panel per item, snapping into place as you swipe.
 // On laptops, brass arrows sit on each edge; arrow keys work everywhere.
@@ -14,6 +40,8 @@ export default function CategoryItems({ category, onBack }) {
   const settleTimer = useRef(null)
   const [index, setIndex] = useState(0)
   const total = category.items.length
+
+  const fadeFrame = useRef(null)
 
   const showIndex = (i) => {
     indexRef.current = i
@@ -28,23 +56,52 @@ export default function CategoryItems({ category, onBack }) {
       if (!gallery) return
       const target = Math.max(0, Math.min(total - 1, i))
       showIndex(target)
-      gallery.scrollTo({ left: target * gallery.clientWidth })
+      gallery.scrollTo({ left: scrollPositionFor(gallery, target) })
     },
     [total],
   )
 
-  // After a swipe or trackpad scroll settles, work out which item is showing.
+  // Fade each item you've moved past. Runs once per frame while scrolling,
+  // so it follows your finger or the arrow's glide exactly.
+  const updateFades = useCallback(() => {
+    fadeFrame.current = null
+    const gallery = galleryRef.current
+    if (!gallery) return
+    const viewCentre = gallery.scrollLeft + gallery.clientWidth / 2
+    for (const panel of gallery.children) {
+      const panelCentre = panel.offsetLeft + panel.offsetWidth / 2
+      // how many panel-widths this item sits to the left of centre
+      const passed = (viewCentre - panelCentre) / panel.offsetWidth
+      const fade = 1 - (1 - MIN_FADE) * clamp(passed, 0, 1)
+      panel.style.setProperty('--fade', fade.toFixed(3))
+    }
+  }, [])
+
   const handleScroll = () => {
+    if (fadeFrame.current === null) {
+      fadeFrame.current = requestAnimationFrame(updateFades)
+    }
+
+    // After a swipe or trackpad scroll settles, work out which item is showing.
     clearTimeout(settleTimer.current)
     settleTimer.current = setTimeout(() => {
       const gallery = galleryRef.current
       if (!gallery) return
-      const current = Math.round(gallery.scrollLeft / gallery.clientWidth)
+      const current = nearestPanel(gallery)
       if (current !== indexRef.current) showIndex(current)
     }, 120)
   }
 
-  useEffect(() => () => clearTimeout(settleTimer.current), [])
+  // Set the fades on arrival and whenever the window is resized.
+  useEffect(() => {
+    updateFades()
+    window.addEventListener('resize', updateFades)
+    return () => {
+      window.removeEventListener('resize', updateFades)
+      clearTimeout(settleTimer.current)
+      cancelAnimationFrame(fadeFrame.current)
+    }
+  }, [updateFades])
 
   // Left/right arrow keys (and Home/End) move between items.
   useEffect(() => {
@@ -94,9 +151,12 @@ export default function CategoryItems({ category, onBack }) {
           {category.items.map((item, i) => (
             <article
               key={item.id}
-              className="panel"
+              className={i === index ? 'panel' : 'panel panel--away'}
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${total}`}
+              onClick={() => {
+                if (i !== indexRef.current) goTo(i)
+              }}
             >
               <div className="panel__inner">
                 <ItemImage item={item} />
