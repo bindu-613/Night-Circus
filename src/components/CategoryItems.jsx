@@ -103,10 +103,14 @@ export default function CategoryItems({ category, onBack }) {
     }
   }, [updateFades])
 
-  // Left/right arrow keys (and Home/End) move between items.
+  // Left/right arrow keys (and Home/End) move between items; Escape goes back.
   useEffect(() => {
     const onKeyDown = (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      if (event.key === 'Escape') {
+        onBack()
+        return
+      }
       const moves = {
         ArrowRight: indexRef.current + 1,
         ArrowLeft: indexRef.current - 1,
@@ -119,7 +123,7 @@ export default function CategoryItems({ category, onBack }) {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [goTo, total])
+  }, [goTo, total, onBack])
 
   const current = category.items[index]
 
@@ -144,7 +148,7 @@ export default function CategoryItems({ category, onBack }) {
         <section
           ref={galleryRef}
           className="gallery"
-          aria-label={`${category.name}: ${total} items. Use the left and right arrow keys to move between them.`}
+          aria-label={`${category.name}: ${total} items. Use the left and right arrow keys to move between them, and Escape to go back.`}
           tabIndex={0}
           onScroll={handleScroll}
         >

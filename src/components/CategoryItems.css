@@ -182,6 +182,44 @@
   }
 }
 
+/* Phones turned sideways: too short to stack, so sit side by side */
+@media (orientation: landscape) and (max-height: 520px) {
+  .category-items__top {
+    padding-top: 0.5rem;
+  }
+
+  .category-items__header {
+    margin-top: 0;
+  }
+
+  .category-items__title {
+    font-size: 1.75rem;
+  }
+
+  .panel {
+    padding-block: 0.75rem;
+  }
+
+  .panel__inner {
+    flex-direction: row;
+    gap: 1.75rem;
+    max-width: 40rem;
+    text-align: left;
+  }
+
+  .panel__count {
+    padding-left: 0;
+  }
+
+  .panel__name {
+    font-size: 1.6rem;
+  }
+
+  .panel .item-image {
+    height: min(58dvh, 16rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gallery {
     scroll-behavior: auto;
