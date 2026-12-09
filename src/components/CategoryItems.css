@@ -1,8 +1,16 @@
+/* The screen fills the window: header on top, gallery takes the rest */
 .category-items {
-  min-height: 100%;
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 5rem;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at bottom, var(--nc-witching-violet) -30%, transparent 55%),
+    var(--nc-midnight-ink);
+}
+
+.category-items__top {
+  flex: none;
+  padding: 1.25rem 1.5rem 0;
 }
 
 /* "← All tents" */
@@ -27,45 +35,121 @@
 }
 
 .category-items__header {
-  margin: 2.5rem 0 2rem;
+  margin: 0.75rem 0 0;
   text-align: center;
 }
 
 .category-items__eyebrow {
   margin: 0;
   padding-left: 0.35em;
-  font-size: 12px;
+  font-size: 11px;
   color: var(--nc-clockwork-brass);
 }
 
 .category-items__title {
-  margin: 0.5rem 0 0;
+  margin: 0.35rem 0 0;
   font-family: var(--nc-font-display);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(2.5rem, 8vw, 3.75rem);
+  font-size: clamp(2rem, 6vw, 3rem);
   line-height: 1.05;
 }
 
-.category-items__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* ---------- Gallery ---------- */
+
+.gallery {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(176 141 87 / 0.5) transparent;
+  border: 1px solid transparent;
 }
 
-.category-items__list li {
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--nc-border);
+.gallery:focus-visible {
+  outline: none;
+  border-color: rgb(176 141 87 / 0.6);
 }
 
-.category-items__list h2 {
+.panel {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always; /* one item per swipe */
+  display: flex;
+  padding: 1.5rem;
+  overflow-y: auto; /* very short screens: scroll the panel, never clip it */
+}
+
+.panel > .panel__inner {
+  margin: auto; /* centres without cutting off the top when content overflows */
+}
+
+/* Phones: picture above, words below */
+.panel__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 26rem;
+  text-align: center;
+}
+
+.panel__text {
+  max-width: 24rem;
+}
+
+.panel__count {
   margin: 0;
+  padding-left: 0.35em;
+  font-size: 11px;
+  color: var(--nc-clockwork-brass);
+}
+
+.panel__count-total {
+  color: var(--nc-candle-smoke);
+}
+
+.panel__name {
+  margin: 0.4rem 0 0;
   font-family: var(--nc-font-display);
   font-weight: 400;
-  font-size: 1.6rem;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.1;
 }
 
-.category-items__list p {
-  margin: 0.25rem 0 0;
+.panel__description {
+  margin: 0.6rem 0 0;
   color: var(--nc-ash-silver);
+}
+
+.panel__price {
+  margin: 0.9rem 0 0;
+  font-family: var(--nc-font-label);
+  letter-spacing: 0.15em;
+  color: var(--nc-clockwork-brass);
+}
+
+/* Wider screens: picture beside the words, like a catalogue spread */
+@media (min-width: 800px) {
+  .panel__inner {
+    flex-direction: row;
+    gap: 3.5rem;
+    max-width: 56rem;
+    text-align: left;
+  }
+
+  .panel__count {
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery {
+    scroll-behavior: auto;
+  }
 }
