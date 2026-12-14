@@ -105,7 +105,7 @@
   );
 }
 
-/* "Step inside": a quiet prompt that breathes, above the dark */
+/* "Step inside": a quiet prompt, above the dark */
 .landing__enter {
   font-family: var(--nc-font-label);
   font-size: 13px;
@@ -118,23 +118,19 @@
   background: none;
   border: 1px solid transparent;
   cursor: pointer;
-  animation: nc-breathe 4s ease-in-out infinite;
+  opacity: 0.85;
+  transition: color 0.3s ease, opacity 0.3s ease;
 }
 
 .landing__enter:hover {
   color: var(--nc-moonlit-ivory);
+  opacity: 1;
 }
 
 .landing__enter:focus-visible {
   outline: none;
   border-color: var(--nc-clockwork-brass);
-  animation: none;
   opacity: 1;
-}
-
-@keyframes nc-breathe {
-  0%, 100% { opacity: 0.45; }
-  50%      { opacity: 1; }
 }
 
 /* Gentle fade-in of the wordmark on arrival */
@@ -150,22 +146,16 @@
   to   { opacity: 1; }
 }
 
-/* Still copy used inside the shards: no arrival or breathing animation */
-.landing--frozen .wordmark > *,
-.landing--frozen .landing__enter {
+/* Still copy used inside the shards: no arrival animation */
+.landing--frozen .wordmark > * {
   animation: none;
 }
 
-.landing--frozen .landing__enter {
-  opacity: 0.75;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .wordmark > *,
-  .landing__enter {
+  .wordmark > * {
     animation: none;
   }
   .landing__enter {
-    opacity: 1;
+    transition: none;
   }
 }

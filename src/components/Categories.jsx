@@ -3,7 +3,7 @@ import SpiderLily from './SpiderLily.jsx'
 import useFocusOnMount from '../hooks/useFocusOnMount.js'
 import './Categories.css'
 
-// Peak heights, so the middle tent stands tallest
+// Peak heights, so the middle tent stands tallest (only when all five share one row)
 const PEAKS = [0.78, 0.94, 1.12, 0.94, 0.78]
 
 // The five menu categories, presented as striped tents to choose between.
@@ -28,7 +28,7 @@ export default function Categories({ categories, onChoose, returnFocusId }) {
           <SpiderLily size={26} />
           <span />
         </div>
-        <p className="categories__whisper">Choose one, and step closer.</p>
+        <p className="categories__whisper">Choose one, and step closer</p>
       </header>
 
       <ul className="tents">
@@ -37,7 +37,7 @@ export default function Categories({ categories, onChoose, returnFocusId }) {
             <button
               type="button"
               className="tent"
-              style={{ '--peak': PEAKS[i % PEAKS.length] }}
+              style={{ '--peak-wide': PEAKS[i % PEAKS.length] }}
               ref={(el) => (buttonRefs.current[category.id] = el)}
               onClick={() => onChoose(category.id)}
             >

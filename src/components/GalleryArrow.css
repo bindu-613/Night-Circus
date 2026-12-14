@@ -22,8 +22,7 @@
     transform: translateY(-50%);
     transition:
       color 0.4s ease,
-      opacity 0.4s ease,
-      filter 0.4s ease;
+      opacity 0.4s ease;
   }
 
   .gallery-arrow--previous {
@@ -58,10 +57,9 @@
     transform: scaleX(-1);
   }
 
-  /* Hover: warms to ivory with a soft lamplight glow, and leans the way it points */
+  /* Hover: warms to ivory and leans the way it points */
   .gallery-arrow:not([aria-disabled='true']):hover {
     color: var(--nc-moonlit-ivory);
-    filter: drop-shadow(0 0 6px rgb(176 141 87 / 0.7));
   }
 
   .gallery-arrow--previous:not([aria-disabled='true']):hover svg {

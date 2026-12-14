@@ -4,9 +4,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at center, var(--nc-witching-violet) -10%, transparent 60%),
-    var(--nc-tent-canvas);
+  background: var(--nc-tent-canvas);
 }
 
 /* "← All tents" on the left, the count on the right */
@@ -130,8 +128,8 @@
   flex: 1.4 1 240px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: clamp(18px, 3vw, 34px) clamp(18px, 2.4vw, 28px);
+  gap: 12px;
+  padding: clamp(20px, 3vw, 32px) clamp(20px, 2.4vw, 28px);
 }
 
 .ticket__text p {
@@ -163,7 +161,7 @@
 
 .ticket__serial {
   margin-top: auto !important;
-  padding-top: 10px;
+  padding-top: 8px;
   letter-spacing: 0.3em;
 }
 
@@ -175,7 +173,7 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 18px;
+  padding: 20px;
   border-left: 2px dashed rgb(11 11 15 / 0.28);
 }
 
@@ -212,9 +210,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
-  padding: 0 0 22px;
+  padding: 0 0 24px;
   font-style: italic;
   font-size: 15px;
   color: var(--nc-candle-smoke);

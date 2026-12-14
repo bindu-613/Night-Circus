@@ -6,7 +6,11 @@ const OPENS = 19 * 60 // 7 pm, in minutes after midnight
 const NIGHT = 9 * 60 // open for nine hours, until 4 am
 
 const pad = (n) => String(n).padStart(2, '0')
-const duration = (mins) => `${Math.floor(mins / 60)} h ${mins % 60} m`
+// "5 h 12 m", or just "43 m" inside the last hour
+const duration = (mins) => {
+  const h = Math.floor(mins / 60)
+  return h ? `${h} h ${mins % 60} m` : `${mins % 60} m`
+}
 
 // Whether the tents are open right now, and how far through the night we are
 function tonight(now) {
@@ -17,7 +21,7 @@ function tonight(now) {
   return {
     time: `${hour12}:${pad(now.getMinutes())} ${now.getHours() < 12 ? 'am' : 'pm'}`,
     open,
-    line: open ? 'The tents are open.' : 'The tents are dark.',
+    line: open ? 'The tents are open' : 'The tents are dark',
     sub: open
       ? `Dawn arrives in ${duration(NIGHT - sinceOpening)}. ` +
         (sinceOpening >= NIGHT - 60
@@ -84,7 +88,7 @@ export default function Footer({ onHome }) {
             <address>
               {location.lines.map((line) => (
                 <span key={line}>
-                  {line}.
+                  {line}
                   <br />
                 </span>
               ))}

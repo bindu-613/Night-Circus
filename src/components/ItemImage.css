@@ -32,7 +32,7 @@
 /* Midnight Ink plaque with a brass hairline border */
 .item-image__plaque {
   padding: 0.7rem 0.9rem 0.7rem calc(0.9rem + 0.35em);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--nc-ash-silver);
   background: var(--nc-midnight-ink);
   border: 1px solid var(--nc-clockwork-brass);
