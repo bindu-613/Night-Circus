@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+html,body{margin:0;height:100%;background:#0B0B0F;color:#F2EEE6;font-family:'EB Garamond',Georgia,serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#F2EEE6;text-decoration-color:rgba(176,141,87,.6);text-underline-offset:.2em}
+a:hover{color:#F2EEE6;text-decoration-color:#B08D57}
+@keyframes nc-breathe{0%,100%{opacity:.45}50%{opacity:1}}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;container-type:size;background:#0B0B0F">
+
+<sc-if value="{{ showCats }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Categories" ref="{{ catsRef }}" style="position:absolute;inset:0;overflow-y:auto;background:radial-gradient(ellipse at top,#2B1F33 -20%,transparent 60%),#0B0B0F">
+<main style="display:flex;flex-direction:column;gap:clamp(32px,5cqh,56px);padding:clamp(40px,7cqh,80px) clamp(20px,4cqw,64px) clamp(56px,9cqh,96px);max-width:1360px;margin:0 auto">
+<header style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
+<span style="font-family:Cinzel,serif;font-size:12px;letter-spacing:.35em;padding-left:.35em;text-transform:uppercase;color:#B08D57">The Menu</span>
+<h1 style="margin:0;width:100%;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(40px,5cqw,64px);line-height:1.05;text-wrap:balance">Five tents stand open</h1>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:56px;height:1px;background:#B08D57"></span><img src="spider-lily.svg" alt="" style="width:26px;height:26px"><span style="width:56px;height:1px;background:#B08D57"></span></div>
+<p style="margin:0;font-style:italic;font-size:18px;color:#B9B4AC">Choose one, and step closer.</p>
+</header>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:clamp(14px,1.6cqw,22px);align-items:end">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+<button onClick="{{ c.open }}" style="display:flex;flex-direction:column;padding:0;background:none;border:none;font:inherit;text-align:center;color:#F2EEE6;cursor:pointer;transition:transform .5s ease,filter .5s ease" style-hover="transform:translateY(-10px);filter:drop-shadow(0 12px 28px rgba(176,141,87,.25))" style-focus="outline:1px solid #B08D57;outline-offset:6px">
+<div style="height:calc({{ c.pk }} * clamp(54px,9cqw,116px));clip-path:polygon(50% 0,100% 100%,0 100%);background:repeating-linear-gradient(90deg,rgba(242,238,230,.86) 0 11px,#1A1A1F 11px 22px)"></div>
+<div style="height:12px;background:radial-gradient(circle at 50% 0,#B08D57 0 4px,transparent 5px) 0 0/22px 12px repeat-x"></div>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:clamp(24px,4cqh,44px) 14px 26px;min-height:clamp(150px,30cqh,340px);border:1px solid rgba(176,141,87,.35);border-top:none;background:linear-gradient(to bottom,rgba(11,11,15,.35),#0B0B0F 85%),repeating-linear-gradient(90deg,rgba(242,238,230,.1) 0 11px,#0B0B0F 11px 22px)">
+<span style="font-family:Cinzel,serif;font-size:15px;letter-spacing:.15em;color:#B08D57">{{ c.numeral }}</span>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(26px,2.4cqw,34px);line-height:1.05;text-wrap:balance">{{ c.name }}</span>
+<span style="font-family:Cinzel,serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#B9B4AC">{{ c.subtitle }}</span>
+<span style="margin-top:8px;font-family:Cinzel,serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#8A8178">Enter →</span>
+</div>
+</button>
+</sc-for>
+</div>
+</main>
+<footer style="padding:clamp(44px,5cqw,72px) clamp(20px,4cqw,56px) 32px;color:#B9B4AC;border-top:1px solid rgba(176,141,87,.35);font-size:16px;line-height:1.5;background:radial-gradient(ellipse at bottom left,#2B1F33 -30%,transparent 60%),#0B0B0F">
+<div style="display:flex;flex-wrap:wrap;gap:clamp(40px,6cqw,96px);max-width:1140px;margin:0 auto">
+<div style="flex:2 1 360px;display:flex;flex-direction:column;gap:12px">
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#B08D57">Tonight · {{ status.time }}</span>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(38px,4.6cqw,60px);line-height:1;color:#F2EEE6">{{ status.line }}</span>
+<p style="margin:0;max-width:44ch;text-wrap:pretty">{{ status.sub }}</p>
+<div style="position:relative;margin-top:30px;height:1px;background:rgba(176,141,87,.5)">
+<div style="position:absolute;right:0;top:-1px;width:11.1%;height:3px;background:#F2EEE6"></div>
+<div style="position:absolute;left:{{ status.pct }};top:-7px;width:14px;height:14px;transform:translateX(-50%) rotate(45deg);border:1px solid #F2EEE6;background:#0B0B0F;box-shadow:{{ status.glow }};transition:left .6s"></div>
+</div>
+<div style="display:flex;justify-content:space-between;font-family:Cinzel,serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8A8178"><span>7 pm</span><span>10 pm</span><span>1 am</span><span style="color:#F2EEE6">3 am – 4 am</span></div>
+</div>
+<div style="flex:1 1 240px;display:flex;flex-direction:column;gap:28px">
+<section style="display:flex;flex-direction:column;gap:2px"><span style="margin-bottom:8px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#B08D57">Find us</span><span>The field beyond the old rail yard.</span><span>Look for the striped tents.</span><span style="margin-top:6px;font-style:italic;color:#8A8178">Follow the lanterns once the sun is down.</span></section>
+<section style="display:flex;flex-direction:column;gap:2px"><span style="margin-bottom:8px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#B08D57">Send word</span><a href="mailto:hello@example.com">hello@example.com</a><span>@lecirquedesreves · @thenightcircuscafe</span></section>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;max-width:1140px;margin:48px auto 0;padding-top:20px;border-top:1px dashed #2A2A30;color:#8A8178">
+<button onClick="{{ toLanding }}" style="display:flex;align-items:center;gap:10px;padding:6px 0;background:none;border:none;cursor:pointer;color:#8A8178;font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase" style-hover="color:#F2EEE6"><span style="width:7px;height:7px;transform:rotate(45deg);border:1px solid #B08D57"></span>Dusk → Dawn · No. 0013</button>
+<span style="font-size:14px;font-style:italic">A portfolio piece. The Night Circus café is imagined.</span>
+</div>
+</footer>
+</div>
+</sc-if>
+
+<sc-if value="{{ showGallery }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Gallery" ref="{{ galleryRef }}" style="position:absolute;inset:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at center,#2B1F33 -10%,transparent 60%),#1A1A1F">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,3cqw,40px) 0">
+<button onClick="{{ toCats }}" style="padding:8px 0;background:none;border:none;cursor:pointer;font-family:Cinzel,serif;font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:#B9B4AC" style-hover="color:#F2EEE6">← All tents</button>
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;color:#8A8178">{{ g.count }}</span>
+</div>
+<header style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:8px 20px 0">
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;padding-left:.35em;text-transform:uppercase;color:#B08D57">{{ g.eyebrow }}</span>
+<h1 style="margin:0;width:100%;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(34px,4cqw,48px);line-height:1.05;text-wrap:balance">{{ g.name }}</h1>
+</header>
+<div onPointerDown="{{ g.down }}" onPointerUp="{{ g.up }}" style="position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y">
+<div style="display:flex;align-items:center;height:100%;transform:{{ g.tx }};transition:transform .9s cubic-bezier(.2,.7,.2,1)">
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
+<article onClick="{{ it.go }}" style="flex:0 0 {{ g.tw }};margin-right:36px;display:flex;flex-wrap:wrap;background:#F2EEE6;color:#0B0B0F;transform:rotate({{ it.rot }});opacity:{{ it.op }};transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s;box-shadow:0 30px 70px rgba(0,0,0,.55);cursor:{{ it.cur }};max-height:calc(100% - 24px);overflow:hidden">
+<div style="position:relative;flex:1 1 220px;min-height:clamp(160px,30cqh,320px);margin:12px;border:1px solid rgba(11,11,15,.15)"><image-slot id="{{ it.slot }}" shape="rect" src="{{ it.image }}" placeholder="{{ it.ph }}"></image-slot></div>
+<div style="flex:1.4 1 240px;display:flex;flex-direction:column;gap:10px;padding:clamp(18px,3cqw,34px) clamp(18px,2.4cqw,28px)">
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#6E6A66">Le Cirque des Rêves</span>
+<h2 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(28px,3.2cqw,42px);line-height:1.05">{{ it.name }}</h2>
+<p style="margin:0;font-size:17px;line-height:1.45;color:#3A3833;text-wrap:pretty">{{ it.description }}</p>
+<span style="margin-top:auto;padding-top:10px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#6E6A66">Dusk → Dawn · No. {{ it.no }}</span>
+</div>
+<div style="flex:1 0 110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px;border-left:{{ g.sbl }};border-top:{{ g.sbt }}">
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:26px;line-height:1">Admit</span>
+<span style="font-family:Cinzel,serif;font-size:12px;letter-spacing:.4em;padding-left:.4em;text-transform:uppercase">One</span>
+<span style="margin-top:6px;font-family:Cinzel,serif;font-size:13px;letter-spacing:.15em;color:#6E6A66">{{ it.stub }}</span>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ g.ptr }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ g.prev }}" aria-label="Previous item" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:72px;height:72px;display:grid;place-items:center;background:none;border:none;color:#B08D57;opacity:{{ g.pOp }};cursor:pointer;transition:color .4s,filter .4s,opacity .4s" style-hover="color:#F2EEE6;filter:drop-shadow(0 0 6px rgba(176,141,87,.7))"><svg viewBox="0 0 64 32" style="width:52px;overflow:visible"><path d="M58 16 H8 M18 6 L8 16 L18 26" style="fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"></path><circle cx="60" cy="16" r="1.6" style="fill:currentColor"></circle></svg></button>
+<button onClick="{{ g.next }}" aria-label="Next item" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);width:72px;height:72px;display:grid;place-items:center;background:none;border:none;color:#B08D57;opacity:{{ g.nOp }};cursor:pointer;transition:color .4s,filter .4s,opacity .4s" style-hover="color:#F2EEE6;filter:drop-shadow(0 0 6px rgba(176,141,87,.7))"><svg viewBox="0 0 64 32" style="width:52px;overflow:visible;transform:scaleX(-1)"><path d="M58 16 H8 M18 6 L8 16 L18 26" style="fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"></path><circle cx="60" cy="16" r="1.6" style="fill:currentColor"></circle></svg></button>
+</sc-if>
+</div>
+<div style="display:flex;justify-content:center;align-items:center;gap:10px;padding:0 0 22px">
+<img src="spider-lily.svg" alt="" style="width:22px;height:22px">
+<span style="font-style:italic;font-size:15px;color:#8A8178">{{ g.hint }}</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showLanding }}" hint-placeholder-val="{{ true }}">
+<div data-landing="1" data-screen-label="Landing" onMouseMove="{{ move }}" style="position:absolute;inset:0;z-index:5;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,7cqh,64px);padding:32px 24px;text-align:center;background:radial-gradient(ellipse at center,transparent 45%,#2B1F33 130%),#1A1A1F">
+<span style="position:absolute;left:8%;top:13%;font-style:italic;font-size:clamp(18px,2.2cqw,28px);color:#B9B4AC">Dark brews</span>
+<span style="position:absolute;right:8%;top:24%;font-style:italic;font-size:clamp(18px,2.2cqw,28px);color:#B9B4AC">Haunted sweets</span>
+<span style="position:absolute;left:10%;bottom:20%;font-style:italic;font-size:clamp(18px,2.2cqw,28px);color:#B9B4AC">One red spider lily</span>
+<span style="position:absolute;right:8%;bottom:9%;font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#B08D57">Nightly · 7 pm – 4 am</span>
+<div style="display:flex;flex-direction:column;align-items:center">
+<span style="font-family:Cinzel,serif;font-size:18px;letter-spacing:.6em;padding-left:.6em;text-transform:uppercase;color:#B9B4AC">The</span>
+<h1 style="margin:.1em 0 .15em;width:100%;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(56px,9cqw,112px);line-height:1;color:#F2EEE6">Night Circus</h1>
+<div style="display:flex;align-items:center;gap:12px"><span style="width:70px;height:1px;background:#B08D57"></span><img src="spider-lily.svg" alt="" style="width:34px;height:34px"><span style="width:70px;height:1px;background:#B08D57"></span></div>
+<span style="margin-top:14px;font-family:Cinzel,serif;font-size:clamp(11px,1.1cqw,14px);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#B08D57">Le Cirque des Rêves</span>
+</div>
+<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at {{ cx }} {{ cy }},rgba(255,214,150,.09) 0,rgba(11,11,15,0) 16cqmin,rgba(11,11,15,.8) 40cqmin,rgba(11,11,15,.95) 70cqmin);transition:background .15s"></div>
+<button style="position:relative;z-index:2;font-family:Cinzel,serif;font-size:13px;letter-spacing:.35em;padding:12px 16px 12px calc(16px + .35em);text-transform:uppercase;color:#B9B4AC;background:none;border:1px solid transparent;cursor:pointer;animation:nc-breathe 4s ease-in-out infinite" style-hover="color:#F2EEE6" style-focus="border-color:#B08D57;outline:none">Step inside</button>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;startAt&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;landing&quot;,&quot;categories&quot;,&quot;gallery&quot;],&quot;default&quot;:&quot;landing&quot;,&quot;tsType&quot;:&quot;'landing'|'categories'|'gallery'&quot;,&quot;section&quot;:&quot;Flow&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;spokes&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:13,&quot;min&quot;:7,&quot;max&quot;:21,&quot;step&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;clock&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;live&quot;,&quot;open&quot;,&quot;closed&quot;],&quot;default&quot;:&quot;live&quot;,&quot;tsType&quot;:&quot;'live'|'open'|'closed'&quot;,&quot;section&quot;:&quot;Café clock&quot;}}">
+const MENU = [
+ {id:'nightfall-brews',numeral:'I',name:'Nightfall Brews',subtitle:'Hot coffee & tea',items:[
+  {id:'the-midnight-ink',name:'The Midnight Ink',description:'A double espresso, black as the sky over the tents.',price:'$7',image:'images/Midnight-Ink.jpg'},
+  {id:'clockwork-cortado',name:'Clockwork Cortado',description:'A cortado with brown butter and a pinch of sea salt, served with a brass spoon.'},
+  {id:'bonfire-latte',name:'Bonfire Latte',description:'A smoked-caramel latte with a dusting of charred cinnamon.'},
+  {id:'witching-hour-chai',name:'Witching Hour Chai',description:'A black-tea chai with clove and star anise, plus a quiet swirl of blackcurrant.'}]},
+ {id:'the-ice-garden',numeral:'II',name:'The Ice Garden',subtitle:'Cold drinks',items:[
+  {id:'frostbound-cold-brew',name:'Frostbound Cold Brew',description:'Cold brew poured over clear ice with silvery vanilla cream.'},
+  {id:'starlight-tonic',name:'Starlight Tonic',description:'Espresso over tonic water with a twist of white grapefruit.'},
+  {id:'spider-lily-soda',name:'Spider Lily Soda',description:"A hibiscus and pomegranate soda, the menu's only red drink."},
+  {id:'ghost-of-a-milkshake',name:'Ghost of a Milkshake',description:'A pale vanilla-bean shake with a ring of meringue around the rim.'}]},
+ {id:'the-bake-tent',numeral:'III',name:'The Bake Tent',subtitle:'Pastries & sweets',items:[
+  {id:'striped-tent-shortbread',name:'Striped Tent Shortbread',description:'Black cocoa and butter shortbread in alternating stripes.'},
+  {id:'candle-wax-madeleines',name:'Candle Wax Madeleines',description:'Honey-and-browned-butter madeleines, still warm.'},
+  {id:'the-wishing-tree-tart',name:'The Wishing Tree Tart',description:'A spiced apple tart topped with a brûléed crust.'},
+  {id:'dried-blood-velvet-cake',name:'Dried Blood Velvet Cake',description:'A dark cherry and black cocoa cake with bone-white frosting.'}]},
+ {id:'midnight-fare',numeral:'IV',name:'Midnight Fare',subtitle:'Savoury',items:[
+  {id:'the-fortune-tellers-toast',name:"The Fortune Teller's Toast",description:'Sourdough with whipped feta, fig and black pepper honey.'},
+  {id:'grave-moss-sandwich',name:'Grave Moss Sandwich',description:'Pesto, roasted courgette and mozzarella on charcoal bread.'},
+  {id:'lamplighters-pie',name:"Lamplighter's Pie",description:'A mushroom and thyme pot pie with a gilded crust.'},
+  {id:'the-contortionist',name:'The Contortionist',description:'A cheese-and-onion twisted pretzel with dark mustard.'}]},
+ {id:'omens-and-curiosities',numeral:'V',name:'Omens & Curiosities',subtitle:'Signatures & small things',items:[
+  {id:'admit-one',name:'Admit One',description:'A tasting flight of three mini drinks, served with a numbered paper ticket.'},
+  {id:'the-mirror-that-answers-late',name:'The Mirror That Answers Late',description:'A black sesame latte that slowly turns grey as the milk settles.'},
+  {id:'threshold-truffles',name:'Threshold Truffles',description:'Dark chocolate truffles, with one hidden chilli truffle in every box.'},
+  {id:'dawn-closing-cup',name:'Dawn Closing Cup',description:'A last-order hot chocolate, served only in the final hour before close.'}]}
+];
+const pad = n => String(n).padStart(2,'0');
+const FS_SRC = "precision highp float;\nuniform vec2 uRes;\nuniform float uT,uDrop,uSettle,uOpen,uOpenE,uOpenIn,uZoom,uSway,uLift,uGlow;\nuniform vec4 uD[16]; uniform float uDv[16];\nvarying vec2 vUv;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}\nfloat fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*noise(p);p*=2.03;a*=.5;}return s;}\nvec2 ripple(vec2 p){float z=0.,lat=0.;for(int i=0;i<16;i++){vec4 d=uD[i];if(d.z<=0.)continue;float age=uT-d.w;if(age<0.||age>3.)continue;\n  float r=length(p-d.xy);float fr=r-age*340.;\n  float ring=exp(-fr*fr/(2.*85.*85.))*sin(r*.04-age*8.)*exp(-age*1.5);\n  float bul=exp(-r*r/(2.*120.*120.))*exp(-age*2.6);\n  z+=d.z*(ring*.8+bul);lat+=d.z*bul*uDv[i];}return vec2(z,lat);}\nfloat cloth(vec2 q,out float u,out float v,out float inner,out float bY,out float side){\n  float W=uRes.x,H=uRes.y,hf=W*.5;\n  side=step(hf,q.x);float xo=mix(q.x,W-q.x,side);float yn=clamp(q.y/H,0.,1.);\n  float o=clamp(uOpenE*1.45-abs(yn-.45)*.45,0.,1.);inner=hf*(1.-o*.97);\n  float gather=-W*.08*uOpenIn;vec2 rp=ripple(q);float un=xo/hf;\n  float sw=uSway*sin(6.2831*(un*1.2-uT*.22)+yn*2.4+side*1.7)*un*(.3+.7*yn);\n  float lat=rp.y*(1.-uOpen)*mix(1.,-1.,side);\n  u=(xo-gather-sw-lat*un)/inner;\n  bY=(H+80.)*uDrop-40.+(16.*uSettle+4.)*sin(xo*.016+uT*1.8)+6.*(noise(vec2(xo*.08,0.))-.5);\n  v=q.y-(bY-H-40.);\n  float folds=5.+11.*uOpenE;float ph=u*folds*6.2831+.8*sin(uT*.4+v*.002)+side*2.1;\n  float h=.62*sin(ph)+.24*sin(ph*2.13+1.3)+.1*sin(ph*3.7+v*.004);\n  return h*26.*(1.+uOpenE*.7)+rp.x;}\nfloat pbAt(float x){float W=uRes.x,H=uRes.y;float vh=clamp(H*.13,70.,130.);float swW=W/(W<700.?2.:4.);return uLift+vh*.45+vh*.55*sin(3.14159*fract(x/swW));}\nvec3 aged(vec3 base,vec2 cp){float g1=fbm(cp*.007);float g2=fbm(cp*.035+3.1);float g3=noise(vec2(cp.x*.9,cp.y*.004));\n  base*=mix(.62,1.08,g1)*mix(.86,1.04,g2)*mix(.92,1.03,g3);\n  return mix(base,vec3(.22,.14,.08),smoothstep(.58,.85,g1)*.45);}\nvec3 bulbs(vec2 q,float y0,float sag,float sp,float tw){float W=uRes.x;\n  float bx=(floor(q.x/sp)+.5)*sp;float yy=y0+sag*sin(3.14159*clamp(bx/W,0.,1.));\n  float d=length(q-vec2(bx,yy+7.));float fl=.8+.2*sin(uT*(2.+hash(vec2(bx,tw))*3.)+hash(vec2(bx,1.))*6.);\n  float wy=y0+sag*sin(3.14159*clamp(q.x/W,0.,1.));float wire=(1.-smoothstep(.4,1.3,abs(q.y-wy)));\n  vec3 c=vec3(1.,.82,.5)*(1.-smoothstep(2.,4.2,d))*1.6*fl+vec3(1.,.6,.25)*exp(-d*d/(2.*16.*16.))*.55*fl+vec3(1.,.5,.2)*exp(-d*d/(2.*60.*60.))*.12*fl;\n  return c-vec3(.4)*wire*(1.-smoothstep(3.,6.,d));}\nvoid main(){\n  vec2 p=vec2(vUv.x,1.-vUv.y)*uRes;vec2 c=uRes*.5;vec2 q=c+(p-c)/uZoom;\n  float W=uRes.x,H=uRes.y;\n  float u,v,inner,bY,side,u1,v1,i1,b1,s1;\n  float h=cloth(q,u,v,inner,bY,side);\n  float hx=cloth(q+vec2(1.,0.),u1,v1,i1,b1,s1)-h;\n  float hy=cloth(q+vec2(0.,1.),u1,v1,i1,b1,s1)-h;\n  vec3 N=normalize(vec3(-hx*1.1,-hy*1.1,1.));\n  vec3 L=normalize(vec3((c.x-q.x)/W*.5,-.5,.8));\n  float dif=max(dot(N,L),0.);float rim=pow(1.-N.z,1.4);\n  vec3 Hh=normalize(L+vec3(0.,0.,1.));float spec=pow(max(dot(N,Hh),0.),24.);\n  float sW=W<700.?30.:46.;float sx=u*W*.5/sW;float sf=fract(sx);float isRed=mod(floor(sx),2.);\n  float bleed=smoothstep(0.,.06,sf)*smoothstep(1.,.94,sf);\n  vec3 cream=vec3(.80,.71,.56),red=vec3(.50,.07,.07);\n  vec3 base=mix(cream,red,isRed);base=mix(mix(cream,red,.5),base,.65+.35*bleed);\n  vec2 cp=vec2(u*W*.5+side*913.,v);base=aged(base,cp);\n  base*=mix(.62,1.,1.-smoothstep(H*.55,H*1.05,q.y));\n  vec3 col=base*(.14+.95*dif)+vec3(1.,.85,.6)*spec*.07+vec3(.55,.06,.05)*rim*.3;\n  float lamp=.3+.85*exp(-pow((q.y-H*.2)/(H*.6),2.));\n  float spot=exp(-pow(length((q-vec2(W*.12,H*.3))/vec2(W*.35,H*.5)),2.))+exp(-pow(length((q-vec2(W*.88,H*.3))/vec2(W*.35,H*.5)),2.));\n  col*=lamp*vec3(1.,.88,.74);col+=vec3(.35,.03,.03)*spot*.25*(.4+dif);\n  float t=(1.-u)*inner;col*=mix(.35,1.,smoothstep(0.,38.,t));\n  col=mix(col,cream*.8*(.3+.8*dif)*lamp,(1.-smoothstep(1.,2.4,t))*.6);\n  float eb=bY-q.y;col*=mix(.45,1.,smoothstep(0.,26.,eb));\n  float m=fbm(q*.003+vec2(uT*.03,-uT*.015));\n  col+=vec3(.32,.04,.04)*m*m*smoothstep(H*.3,H,q.y)*.75;\n  float a=(1.-smoothstep(1.-1.5/inner,1.,u))*step(0.,u)*(1.-smoothstep(bY-1.,bY+1.,q.y));\n  vec3 g=vec3(1.,.66,.36)*uGlow*exp(-pow(length((q-vec2(c.x,H*.55))/vec2(W*.2,H*.5)),2.));\n  vec3 oc=col*a+g*(1.-a)*.55;float oa=a;\n  float vh=clamp(H*.13,70.,130.);float swW=W/(W<700.?2.:4.);float fx=fract(q.x/swW);\n  float pb=pbAt(q.x);float d=pb-q.y;\n  if(d>-16.){\n    float dpdx=vh*.55*cos(3.14159*fx)*3.14159/swW;float ph2=d*.1;\n    float dh=cos(ph2)*.1*8.;vec3 N2=normalize(vec3(dh*dpdx,dh,1.));\n    float df2=max(dot(N2,normalize(vec3(0.,.45,.85))),0.);\n    float px=q.x/(W<700.?26.:36.);float pr=mod(floor(px),2.);\n    vec3 pbase=aged(mix(cream,red,pr),q*vec2(1.,1.)+vec2(400.,0.));\n    vec3 pc=pbase*(.2+.85*df2)*mix(.35,1.,smoothstep(-vh,vh*.9,q.y-uLift));\n    pc=mix(pc,cream*.55,1.-smoothstep(1.,2.6,d));\n    float fr=hash(vec2(floor(q.x*.5),2.))*7.;float pa=smoothstep(-.8,.8,d+fr*step(d,0.)*0.);\n    if(d<=0.){float st=step(.45,hash(vec2(floor(q.x*.6),3.)));pa=st*(1.-smoothstep(fr*.6,fr*.6+1.,-d))*.9;pc=pbase*.5;}\n    oc=pc*pa+oc*(1.-pa);oa=pa+oa*(1.-pa);}\n  vec3 lb=bulbs(q,pb+0.*q.x,0.,W<700.?32.:40.,1.);\n  float sx2=q.x;float y1=uLift+vh*1.35;\n  vec3 lb2=bulbs(q,y1,H*.13,W<700.?40.:54.,2.);\n  vec3 lb1=vec3(0.);{float bx=(floor(q.x/(W<700.?32.:40.))+.5)*(W<700.?32.:40.);float yy=pbAt(bx)+6.;float dd=length(q-vec2(bx,yy+7.));float fl=.8+.2*sin(uT*(2.+hash(vec2(bx,4.))*3.)+hash(vec2(bx,5.))*6.);\n    float wire=(1.-smoothstep(.4,1.3,abs(q.y-(pbAt(q.x)+6.))));\n    lb1=vec3(1.,.82,.5)*(1.-smoothstep(2.,4.2,dd))*1.6*fl+vec3(1.,.6,.25)*exp(-dd*dd/(2.*16.*16.))*.55*fl+vec3(1.,.5,.2)*exp(-dd*dd/(2.*60.*60.))*.12*fl-vec3(.4)*wire;}\n  vec3 lights=lb1+lb2;\n  vec3 lp=max(lights,0.);float la=clamp(max(lp.r,max(lp.g,lp.b)),0.,1.);\n  float wireA=clamp(-min(lights.r,0.)/.4,0.,1.);\n  oc=oc*(1.-wireA*.9)+vec3(.05,.03,.02)*wireA*.9;oa=max(oa,wireA*.9);\n  oc+=lp;oa=max(oa,min(1.,la*1.2));\n  gl_FragColor=vec4(oc,oa);}";
+const rnd = (a,b) => a + Math.random()*(b-a);
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  galleryRef = React.createRef();
+  catsRef = React.createRef();
+  state = {
+    screen: this.props.startAt==='gallery'?'gallery':this.props.startAt==='categories'?'cats':'landing',
+    cat: 0, idx: 0, w: 1280, h: 800, c: [50,44], now: Date.now()
+  };
+
+  componentDidMount(){
+    this._size=()=>{ const r=this.rootRef.current; this.setState({w:(r&&r.clientWidth)||window.innerWidth,h:(r&&r.clientHeight)||window.innerHeight}); };
+    this._size();
+    window.addEventListener('resize',this._size);
+    requestAnimationFrame(this._size);
+    this._t=setInterval(()=>this.setState({now:Date.now()}),30000);
+    this._click=e=>{
+      const el=e.target.closest&&e.target.closest('[data-landing]');
+      if(!el||el.dataset.busy) return;
+      this.enter(el,e);
+    };
+    this._key=e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey||this._busy) return;
+      if(this.state.screen==='landing'&&(e.key==='Enter'||e.key===' ')){ const el=document.querySelector('[data-landing]'); if(el&&!el.dataset.busy){e.preventDefault();this.enter(el,{detail:0});} return; }
+      if(this.state.screen!=='gallery') return;
+      const n=MENU[this.state.cat].items.length;
+      if(e.key==='Escape') this.toCats();
+      else if(e.key==='ArrowRight') this.go(this.state.idx+1);
+      else if(e.key==='ArrowLeft') this.go(this.state.idx-1);
+      else if(e.key==='Home') this.go(0);
+      else if(e.key==='End') this.go(n-1);
+    };
+    document.addEventListener('click',this._click);
+    window.addEventListener('keydown',this._key);
+  }
+  componentWillUnmount(){ window.removeEventListener('resize',this._size); clearInterval(this._t); document.removeEventListener('click',this._click); window.removeEventListener('keydown',this._key); }
+
+  go(i){ const n=MENU[this.state.cat].items.length; this.setState({idx:Math.max(0,Math.min(n-1,i))}); }
+  toCats=()=>{ this.setState({screen:'cats'}); }
+  toLanding=()=>{ this.setState({screen:'landing',c:[50,44]}); }
+
+  fracture(impact,width,height,SPOKES){
+    const RINGS=5;
+    const reach=Math.hypot(Math.max(impact.x,width-impact.x),Math.max(impact.y,height-impact.y))*1.25;
+    const step=Math.PI*2/SPOKES, start=rnd(0,step);
+    const angles=Array.from({length:SPOKES},(_,i)=>start+i*step+rnd(-.32,.32)*step);
+    const ringR=r=>reach*Math.pow(r/RINGS,1.55);
+    const pts=[];
+    for(let r=0;r<=RINGS;r++) pts.push(angles.map(a=>{
+      if(r===0) return {x:impact.x,y:impact.y};
+      const outer=r===RINGS, sp=ringR(r)-ringR(r-1);
+      const rad=ringR(r)+(outer?0:rnd(-.22,.22)*sp), w=outer?0:rnd(-.08,.08);
+      return {x:impact.x+Math.cos(a+w)*rad,y:impact.y+Math.sin(a+w)*rad};
+    }));
+    const maxD=Math.hypot(width,height), out=[];
+    for(let r=0;r<RINGS;r++) for(let s=0;s<SPOKES;s++){
+      const n=(s+1)%SPOKES;
+      const poly=r===0?[pts[0][s],pts[1][s],pts[1][n]]:[pts[r][s],pts[r+1][s],pts[r+1][n],pts[r][n]];
+      const xs=poly.map(p=>p.x), ys=poly.map(p=>p.y);
+      const left=Math.max(0,Math.floor(Math.min(...xs))), top=Math.max(0,Math.floor(Math.min(...ys)));
+      const right=Math.min(width,Math.ceil(Math.max(...xs))), bottom=Math.min(height,Math.ceil(Math.max(...ys)));
+      if(right-left<1||bottom-top<1) continue;
+      const cx=xs.reduce((a,b)=>a+b,0)/xs.length, cy=ys.reduce((a,b)=>a+b,0)/ys.length;
+      const dx=cx-impact.x, dy=cy-impact.y, d=Math.hypot(dx,dy)||1;
+      out.push({box:{left,top,width:right-left,height:bottom-top},points:poly.map(p=>({x:p.x-left,y:p.y-top})),origin:{x:cx-left,y:cy-top},away:{x:dx/d,y:dy/d},near:Math.min(1,d/maxD)});
+    }
+    return out;
+  }
+
+  enter(el,e){
+    this.shatter(el,e);
+  }
+
+  openTent(i){
+    if(this._busy) return;
+    const host=this.rootRef.current;
+    const reduce=this.props.reduceMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce||!host){ this.setState({screen:'gallery',cat:i,idx:0}); return; }
+    this._busy=true;
+    const m=MENU[i];
+    this.silk(host,{
+      m,
+      onCovered:()=>this.setState({screen:'gallery',cat:i,idx:0},()=>{ const g=this.galleryRef.current; if(g) g.style.transform='scale(1.3)'; }),
+      onOpen:()=>{ const g=this.galleryRef.current; if(g){ g.style.transform=''; g.animate([{transform:'scale(1.3)',filter:'brightness(.25)'},{transform:'scale(1)',filter:'brightness(1)'}],{duration:1800,easing:'cubic-bezier(.3,.1,.2,1)'}); } },
+      onDone:()=>{ this._busy=false; }
+    });
+  }
+
+  silk(host,opts){
+    const W=host.clientWidth, H=host.clientHeight, m=opts.m;
+    const dpr=Math.min(1.5,window.devicePixelRatio||1);
+    const wrap=document.createElement('div');
+    wrap.style.cssText='position:absolute;inset:0;z-index:30;cursor:pointer;touch-action:none;outline:none';
+    wrap.tabIndex=0; wrap.setAttribute('role','button'); wrap.setAttribute('aria-label',m.name+'. Step through the curtain.');
+    const cv=document.createElement('canvas');
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    cv.style.cssText='position:absolute;inset:0;width:100%;height:100%';
+    const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});
+    const bail=()=>{ opts.onCovered&&opts.onCovered(); opts.onOpen&&opts.onOpen(); opts.onDone&&opts.onDone(); };
+    if(!gl){ bail(); return; }
+    const sh=(type,src)=>{ const o=gl.createShader(type); gl.shaderSource(o,src); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){ console.error(gl.getShaderInfoLog(o)); return null; } return o; };
+    const vs=sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 vUv;void main(){vUv=a*.5+.5;gl_Position=vec4(a,0.,1.);}');
+    const fs=sh(gl.FRAGMENT_SHADER,FS_SRC);
+    if(!vs||!fs){ bail(); return; }
+    const pr=gl.createProgram(); gl.attachShader(pr,vs); gl.attachShader(pr,fs); gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){ console.error(gl.getProgramInfoLog(pr)); bail(); return; }
+    gl.useProgram(pr);
+    const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(pr,'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    const U={}; ['uRes','uT','uDrop','uSettle','uOpen','uOpenE','uOpenIn','uZoom','uSway','uLift','uGlow','uD','uDv'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+    gl.viewport(0,0,cv.width,cv.height); gl.uniform2f(U.uRes,W,H);
+    const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const coarse=window.matchMedia('(pointer: coarse)').matches;
+    const txt=document.createElement('div');
+    txt.style.cssText='position:absolute;left:50%;top:46%;width:min(86%,520px);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;pointer-events:none;opacity:0;will-change:transform,opacity;padding:34px 28px 26px;background:radial-gradient(ellipse at 50% 30%,rgba(60,34,24,.35),transparent 70%),linear-gradient(#1c120e,#120b09);border:1px solid #B08D57;outline:1px solid rgba(176,141,87,.4);outline-offset:-7px;border-radius:50% 50% 6px 6px / 26% 26% 6px 6px;box-shadow:0 24px 60px rgba(0,0,0,.75),inset 0 0 40px rgba(0,0,0,.7)';
+    txt.innerHTML='<span style="font-family:Cinzel,serif;font-size:14px;letter-spacing:.5em;padding-left:.5em;color:#B08D57">'+esc(m.numeral)+'</span>'
+      +'<span style="font-family:\'Cormorant Garamond\',Georgia,serif;font-style:italic;font-size:clamp(40px,6vw,72px);line-height:1;color:#EADFCB;text-shadow:0 0 22px rgba(255,190,110,.25),0 2px 10px rgba(0,0,0,.9)">'+esc(m.name)+'</span>'
+      +'<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.38em;padding-left:.38em;text-transform:uppercase;color:#B9B4AC;text-shadow:0 1px 8px #000">'+esc(m.subtitle)+'</span>'
+      +'<span style="display:flex;align-items:center;gap:12px;margin:6px 0"><span style="width:60px;height:1px;background:#B08D57"></span><img src="spider-lily.svg" alt="" style="width:24px;height:24px"><span style="width:60px;height:1px;background:#B08D57"></span></span>'
+      +'<span data-hint style="font-style:italic;font-size:18px;color:#B9B4AC;text-shadow:0 1px 10px #000">Stir the veil, then '+(coarse?'tap':'click')+' to step through</span>';
+    wrap.appendChild(cv); wrap.appendChild(txt); host.appendChild(wrap);
+    try{ wrap.focus({preventScroll:true}); }catch(e){}
+    const hint=txt.querySelector('[data-hint]');
+    const N=16, D=new Float32Array(N*4), DV=new Float32Array(N); let k=0;
+    const T_DROP=1500, T_OPEN=1900, T_FADE=280;
+    const cl=v=>Math.max(0,Math.min(1,v));
+    const eOut=t=>1-Math.pow(1-t,3), eIn=t=>t*t*t, eIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    const eBack=t=>{const c=.9;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);};
+    const vh=Math.max(70,Math.min(130,H*.13));
+    let last=null, phase='drop', tOpen=0, t0=null, time=0, covered=false, done=false;
+    const addD=(x,y,s,vx)=>{ D[k*4]=x; D[k*4+1]=y; D[k*4+2]=s; D[k*4+3]=time; DV[k]=vx; k=(k+1)%N; };
+    const pt=e=>{ const r=wrap.getBoundingClientRect(); return [(e.clientX-r.left)*(W/r.width),(e.clientY-r.top)*(H/r.height)]; };
+    const onMove=e=>{ const [x,y]=pt(e);
+      if(last){ const dx=x-last[0], dy=y-last[1], d=Math.hypot(dx,dy); if(d>14){ addD(x,y,Math.min(40,5+d*.3),Math.max(-1,Math.min(1,dx/36))); last=[x,y]; } }
+      else last=[x,y]; };
+    const open=()=>{ if(phase!=='hang') return; phase='open'; tOpen=time; wrap.style.pointerEvents='none'; opts.onOpen&&opts.onOpen(); };
+    const onDown=e=>{ const [x,y]=pt(e); addD(x,y,52,0); open(); };
+    const onKey=e=>{ if(['Enter',' ','Escape','ArrowRight'].includes(e.key)){ e.preventDefault(); e.stopPropagation(); open(); } };
+    wrap.addEventListener('pointermove',onMove); wrap.addEventListener('pointerdown',onDown);
+    window.addEventListener('keydown',onKey,true);
+    const latAt=(x,y)=>{ let l=0; for(let i=0;i<N;i++){ const s=D[i*4+2]; if(s<=0) continue; const age=time-D[i*4+3]; if(age<0||age>3) continue; const r=Math.hypot(x-D[i*4],y-D[i*4+1]); l+=s*Math.exp(-r*r/(2*120*120))*Math.exp(-age*2.6)*DV[i]; } return l; };
+    const frame=ts=>{
+      if(done) return;
+      if(t0===null) t0=ts;
+      const t=ts-t0; time=t/1000;
+      if(phase==='drop'&&t>=T_DROP) phase='hang';
+      if(!covered&&t>=T_DROP*.8){ covered=true; opts.onCovered&&opts.onCovered(); }
+      const po=phase==='open'?cl((time-tOpen)*1000/T_OPEN):0;
+      const Z=1+1.2*eIn(po);
+      let lift=-vh*1.6*(1-eOut(cl(t/1200)));
+      if(phase==='open') lift-=vh*2.4*eIn(po);
+      gl.uniform1f(U.uT,time);
+      gl.uniform1f(U.uDrop,eBack(cl(t/T_DROP)));
+      gl.uniform1f(U.uSettle,1-cl(t/2200));
+      gl.uniform1f(U.uOpen,po); gl.uniform1f(U.uOpenE,eIO(po)); gl.uniform1f(U.uOpenIn,eIn(po));
+      gl.uniform1f(U.uZoom,Z);
+      gl.uniform1f(U.uSway,3+22*(1-cl(t/T_DROP))+34*Math.sin(Math.PI*Math.min(1,po*1.2)));
+      gl.uniform1f(U.uLift,lift);
+      gl.uniform1f(U.uGlow,.95*Math.sin(Math.PI*Math.min(1,po*1.4)));
+      gl.uniform4fv(U.uD,D); gl.uniform1fv(U.uDv,DV);
+      gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      const ta=phase==='drop'?cl((t-T_DROP*.75)/(T_DROP*.45)):phase==='hang'?1:1-cl(po*3.5);
+      const lx=latAt(W/2,H*.44)*.35;
+      txt.style.opacity=String(ta);
+      txt.style.transform='translate(-50%,-50%) translateX('+lx.toFixed(1)+'px) translateY('+((1-ta)*-14+Math.sin(time*.8)*2).toFixed(1)+'px) scale('+(Z*(1+po*.15)).toFixed(3)+')';
+      hint.style.opacity=String(.55+.45*Math.sin(time*1.5));
+      cv.style.filter=phase==='open'?'blur('+(eIn(po)*7).toFixed(2)+'px)':'none';
+      const ot=phase==='open'?(time-tOpen)*1000-T_OPEN:-1;
+      wrap.style.opacity=ot>0?String(1-cl(ot/T_FADE)):'1';
+      if(ot>T_FADE){ done=true; window.removeEventListener('keydown',onKey,true); wrap.remove(); const ext=gl.getExtension('WEBGL_lose_context'); ext&&ext.loseContext(); opts.onDone&&opts.onDone(); return; }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+
+  shatter(el,e){
+    const W=el.offsetWidth, H=el.offsetHeight, r=el.getBoundingClientRect(), sc=r.width/W||1;
+    let x=(e.clientX-r.left)/sc, y=(e.clientY-r.top)/sc;
+    if(e.detail===0||e.clientX===undefined){x=W/2;y=H/2;}
+    el.dataset.busy='1';
+    const host=el.parentElement;
+    const reduce=this.props.reduceMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const layer=document.createElement('div');
+    layer.style.cssText='position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden';
+    host.appendChild(layer);
+    if(reduce){
+      const c=el.cloneNode(true); c.removeAttribute('data-landing'); layer.appendChild(c);
+      this.setState({screen:'cats',idx:0});
+      c.animate([{opacity:1},{opacity:0}],{duration:700,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>layer.remove());
+      return;
+    }
+    const shards=this.fracture({x,y},W,H,this.props.spokes??13), anims=[], NS='http://www.w3.org/2000/svg';
+    shards.forEach(s=>{
+      const d=document.createElement('div');
+      d.style.cssText=`position:absolute;left:${s.box.left}px;top:${s.box.top}px;width:${s.box.width}px;height:${s.box.height}px;overflow:hidden;clip-path:polygon(${s.points.map(p=>`${p.x}px ${p.y}px`).join(',')});transform-origin:${s.origin.x}px ${s.origin.y}px;will-change:transform,opacity`;
+      const c=el.cloneNode(true);
+      c.removeAttribute('data-landing');
+      Object.assign(c.style,{inset:'auto',left:-s.box.left+'px',top:-s.box.top+'px',width:W+'px',height:H+'px'});
+      d.appendChild(c);
+      const svg=document.createElementNS(NS,'svg');
+      svg.setAttribute('width',s.box.width); svg.setAttribute('height',s.box.height);
+      svg.style.cssText='position:absolute;inset:0;overflow:visible;opacity:0';
+      const pg=document.createElementNS(NS,'polygon');
+      pg.setAttribute('points',s.points.map(p=>`${p.x},${p.y}`).join(' '));
+      pg.setAttribute('style','fill:rgba(255,255,255,.03);stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-linejoin:bevel');
+      svg.appendChild(pg); d.appendChild(svg); layer.appendChild(d);
+      anims.push(svg.animate([{opacity:0},{opacity:1}],{duration:120,delay:s.near*280*1.6,fill:'forwards'}));
+      const push=rnd(50,200), fx=s.away.x*push, fy=s.away.y*push+H*rnd(.75,1.15);
+      const spin=rnd(25,140)*(Math.random()<.5?-1:1), tx=rnd(-70,70), ty=rnd(-70,70);
+      const pose=(px,py,z,rx,ry)=>`perspective(900px) translate3d(${px}px,${py}px,0) rotateZ(${z}deg) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      anims.push(d.animate([
+        {transform:pose(0,0,0,0,0),opacity:1},
+        {transform:pose(s.away.x*8,s.away.y*8,spin*.04,0,0),opacity:1,offset:.08},
+        {transform:pose(fx*.5,fy*.3,spin*.45,tx*.45,ty*.45),opacity:.85,offset:.55},
+        {transform:pose(fx,fy,spin,tx,ty),opacity:0}
+      ],{duration:rnd(1050,1500),delay:280+s.near*260+rnd(0,90),easing:'cubic-bezier(0.45,0,0.85,0.4)',fill:'forwards'}));
+    });
+    const f=document.createElement('div');
+    f.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:220px;height:220px;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(242,238,230,.25) 30%,transparent 65%)`;
+    layer.appendChild(f);
+    anims.push(f.animate([{opacity:.9,transform:'translate(-50%,-50%) scale(.2)'},{opacity:0,transform:'translate(-50%,-50%) scale(1.6)'}],{duration:450,easing:'ease-out',fill:'forwards'}));
+    this.setState({screen:'cats',idx:0});
+    Promise.all(anims.map(a=>a.finished)).then(()=>layer.remove()).catch(()=>{});
+  }
+
+  status(){
+    const mode=this.props.clock??'live';
+    const d=new Date(this.state.now);
+    if(mode==='open') d.setHours(23,14,0);
+    if(mode==='closed') d.setHours(14,30,0);
+    const mins=d.getHours()*60+d.getMinutes();
+    const open=mins>=1140||mins<240;
+    const since=(mins-1140+1440)%1440;
+    const fmt=n=>`${Math.floor(n/60)} h ${n%60} m`;
+    const h12=((d.getHours()+11)%12)+1, time=`${h12}:${pad(d.getMinutes())} ${d.getHours()<12?'am':'pm'}`;
+    return {
+      time,
+      line: open?'The tents are open.':'The tents are dark.',
+      sub: open?`Dawn arrives in ${fmt(540-since)}. ${since>=480?'The Dawn Closing Cup is pouring now.':'The final hour belongs to the Dawn Closing Cup.'}`:`Nightfall comes in ${fmt((1140-mins+1440)%1440)}. Follow the lanterns once the sun is down.`,
+      pct: (open?Math.min(100,since/540*100):0).toFixed(2)+'%',
+      glow: open?'0 0 10px rgba(242,238,230,.8)':'none'
+    };
+  }
+
+  renderVals(){
+    const {screen,cat,idx,w,c}=this.state;
+    const pks=[.78,.94,1.12,.94,.78];
+    const cats=MENU.map((m,i)=>({...m,pk:pks[i],open:()=>this.openTent(i)}));
+    const C=MENU[cat], n=C.items.length, phone=w<600;
+    const tw=phone?w*.84:Math.min(w*.74,w-200,760), gap=36;
+    let downX=null;
+    const g={
+      name:C.name, eyebrow:`${C.numeral} · ${C.subtitle}`, count:`${pad(idx+1)} / ${pad(n)}`,
+      tw:tw+'px', tx:`translateX(${(w-tw)/2-idx*(tw+gap)}px)`,
+      ptr:!phone, pOp:idx===0?.18:1, nOp:idx===n-1?.18:1,
+      prev:()=>this.go(idx-1), next:()=>this.go(idx+1),
+      sbl:phone?'none':'2px dashed rgba(11,11,15,.28)', sbt:phone?'2px dashed rgba(11,11,15,.28)':'none',
+      hint:phone?'Swipe through the tickets':'Use the arrows, or the arrow keys',
+      down:e=>{this._dx=e.clientX;}, up:e=>{ if(this._dx==null) return; const dx=e.clientX-this._dx; this._dx=null; if(Math.abs(dx)>40) this.go(idx+(dx<0?1:-1)); },
+      items:C.items.map((it,i)=>({...it,no:pad(13+cat*4+i).padStart(4,'0'),stub:it.price||pad(i+1),rot:i===idx?'0deg':(i%2?'2.2deg':'-2.6deg'),op:i<idx?.22:i===idx?1:.6,cur:i===idx?'default':'pointer',go:()=>{ if(i!==idx) this.go(i); },slot:`proto-${it.id}`,image:it.image||'',ph:`Photograph · ${it.name}`}))
+    };
+    return {
+      rootRef:this.rootRef, catsRef:this.catsRef, galleryRef:this.galleryRef,
+      showLanding:screen==='landing', showCats:screen==='cats'||screen==='landing', showGallery:screen==='gallery',
+      move:e=>{const r=e.currentTarget.getBoundingClientRect();this.setState({c:[((e.clientX-r.left)/r.width*100).toFixed(1),((e.clientY-r.top)/r.height*100).toFixed(1)]});},
+      cx:c[0]+'%', cy:c[1]+'%',
+      cats, g, status:this.status(), toCats:this.toCats, toLanding:this.toLanding
+    };
+  }
+}
+</script>
+</body>
+</html>

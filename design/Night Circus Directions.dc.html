@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+body{margin:0;background:#141318;font-family:'EB Garamond',Georgia,serif;color:#F2EEE6;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#F2EEE6;text-decoration-color:rgba(176,141,87,.6);text-underline-offset:.2em}
+a:hover{color:#F2EEE6;text-decoration-color:#B08D57}
+.dv-turn{padding:48px 56px 40px;border-bottom:1px solid rgba(176,141,87,.2);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:12px;margin:0 0 20px}
+.dv-tid{font:600 11px ui-monospace,Menlo,monospace;padding:3px 8px;background:#B08D57;color:#0B0B0F;border-radius:4px;text-decoration:none}
+.dv-tname{font:500 15px/1.2 system-ui,sans-serif;color:#F2EEE6}
+.dv-grp{display:flex;align-items:baseline;gap:14px;margin:56px 0 22px;font:400 13px/1.2 Cinzel,serif;letter-spacing:.3em;text-transform:uppercase;color:#B08D57}
+.dv-grp small{font:italic 400 16px/1.3 'EB Garamond',serif;letter-spacing:0;text-transform:none;color:#B9B4AC}
+.dv-opts{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:14px;scroll-margin-top:24px;max-width:100%}
+.dv-oid{font:600 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(176,141,87,.18);color:#E9D9B8;border-radius:5px;text-decoration:none}
+.dv-oid:hover{color:#0B0B0F;background:#B08D57}
+.dv-olabel{display:flex;align-items:baseline;gap:10px;font:400 14px/1.4 system-ui,sans-serif;color:#B9B4AC;max-width:900px}
+.dv-olabel b{color:#F2EEE6;font-weight:600}
+.dv-vps{display:flex;gap:28px;align-items:flex-start}
+.dv-vp{display:flex;flex-direction:column;gap:8px}
+.dv-vlabel{font:500 11px ui-monospace,Menlo,monospace;color:#8A8178}
+.dv-card{flex:none;border:1px solid rgba(176,141,87,.22);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
+.dv-opt:target .dv-oid{background:#B08D57;color:#0B0B0F}
+.dv-next{margin:40px 0 0;font:13px/1.5 system-ui,sans-serif;color:#8A8178}
+.dv-intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;max-width:1200px;font:14px/1.55 system-ui,sans-serif;color:#B9B4AC}
+.dv-intro h4{margin:0 0 6px;font:400 11px Cinzel,serif;letter-spacing:.3em;text-transform:uppercase;color:#B08D57}
+.dv-intro p{margin:0}
+@keyframes nc-breathe{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes nc-drift{from{background-position:0 0,0 0}to{background-position:0 0,88px 0}}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Three directions per screen · desktop, tablet, phone</span></div>
+
+<div class="dv-intro">
+<div><h4>Kept from the brand</h4><p>Midnight Ink, Tent Canvas and Witching Violet carry ~70% of every screen; Moonlit Ivory and Ash Silver for text; brass for labels and hairlines. Spider Lily red appears once per screen, only as the lily mark.</p></div>
+<div><h4>Type</h4><p>Cormorant Garamond italic for display, Cinzel tracked wide for labels, EB Garamond for body. Copy speaks softly and to “you”, with no exclamation marks.</p></div>
+<div><h4>Try it</h4><p>Click any landing to shatter it (Step inside on <a class="dv-oid" href="#1c">1c</a>). Move your cursor over <a class="dv-oid" href="#1a">1a</a> and <a class="dv-oid" href="#1c">1c</a>. Galleries and the clock dial respond to clicks. Drop photos onto any image placeholder.</p></div>
+<div><h4>Tweaks</h4><p>Reduced motion (shatter becomes a fade), number of crack lines, and whether the café clock reads open, closed or live.</p></div>
+</div>
+
+<h3 class="dv-grp">Landing <small>· click to break the glass</small></h3>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a><span><b>Candle in the dark.</b> The page starts unlit. Your cursor carries a candle that shows the wordmark and the whispers hidden in the corners.</span></div>
+<div class="dv-vps"><sc-for list="{{ L1 }}" as="vp" hint-placeholder-count="3"><div class="dv-vp"><span class="dv-vlabel">{{ vp.label }}</span>
+<div class="dv-card" style="position:relative;width:{{ vp.wpx }};height:{{ vp.hpx }};container-type:size;background:#0B0B0F">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:radial-gradient(ellipse at top,#2B1F33 -20%,transparent 60%),#0B0B0F">
+<span style="font-family:Cinzel,serif;font-size:12px;letter-spacing:.35em;padding-left:.35em;text-transform:uppercase;color:#B08D57">The Menu</span>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(36px,6cqw,64px);line-height:1.05">Five tents stand open</span>
+<span style="font-style:italic;color:#B9B4AC">Choose one, and step closer.</span>
+</div>
+<div data-landing="1" onMouseMove="{{ vp.move }}" style="position:absolute;inset:0;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,7cqh,64px);padding:32px 24px;text-align:center;background:radial-gradient(ellipse at center,transparent 45%,#2B1F33 130%),#1A1A1F">
+<span style="position:absolute;left:8%;top:13%;font-style:italic;font-size:clamp(18px,2.2cqw,28px);color:#B9B4AC">Dark brews</span>
+<span style="position:absolute;right:8%;top:24%;font-style:italic;font-size:clamp(18px,2.2cqw,28px);color:#B9B4AC">Haunted sweets</span>
+<span style="position:absolute;left:10%;bottom:20%;font-style:italic;font-size:clamp(18px,2.2cqw,28px);color:#B9B4AC">One red spider lily</span>
+<span style="position:absolute;right:8%;bottom:9%;font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#B08D57">Nightly · 7 pm – 4 am</span>
+<div style="display:flex;flex-direction:column;align-items:center">
+<span style="font-family:Cinzel,serif;font-size:18px;letter-spacing:.6em;padding-left:.6em;text-transform:uppercase;color:#B9B4AC">The</span>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(56px,9cqw,112px);line-height:1;margin:.1em 0 .15em;color:#F2EEE6">Night Circus</span>
+<div style="display:flex;align-items:center;gap:12px"><span style="width:70px;height:1px;background:#B08D57"></span><img src="spider-lily.svg" alt="" style="width:34px;height:34px"><span style="width:70px;height:1px;background:#B08D57"></span></div>
+<span style="margin-top:14px;font-family:Cinzel,serif;font-size:clamp(11px,1.1cqw,14px);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#B08D57">Le Cirque des Rêves</span>
+</div>
+<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at {{ vp.cx }} {{ vp.cy }},rgba(255,214,150,.09) 0,rgba(11,11,15,0) 16cqmin,rgba(11,11,15,.8) 40cqmin,rgba(11,11,15,.95) 70cqmin);transition:background .15s"></div>
+<button style="position:relative;z-index:2;font-family:Cinzel,serif;font-size:13px;letter-spacing:.35em;padding:12px 16px 12px calc(16px + .35em);text-transform:uppercase;color:#B9B4AC;background:none;border:1px solid transparent;cursor:pointer;animation:nc-breathe 4s ease-in-out infinite" style-hover="color:#F2EEE6">Step inside</button>
+</div>
+</div></div></sc-for></div>
+</div>
+
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a><span><b>Stripe pavilion.</b> Full-bleed tent stripes drift slowly behind a Midnight Ink plaque. A live line shows whether the tents are open.</span></div>
+<div class="dv-vps"><sc-for list="{{ L2 }}" as="vp" hint-placeholder-count="3"><div class="dv-vp"><span class="dv-vlabel">{{ vp.label }}</span>
+<div class="dv-card" style="position:relative;width:{{ vp.wpx }};height:{{ vp.hpx }};container-type:size;background:#0B0B0F">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:radial-gradient(ellipse at top,#2B1F33 -20%,transparent 60%),#0B0B0F">
+<span style="font-family:Cinzel,serif;font-size:12px;letter-spacing:.35em;padding-left:.35em;text-transform:uppercase;color:#B08D57">The Menu</span>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(36px,6cqw,64px);line-height:1.05">Five tents stand open</span>
+<span style="font-style:italic;color:#B9B4AC">Choose one, and step closer.</span>
+</div>
+<div data-landing="1" style="position:absolute;inset:0;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(28px,5cqh,56px) 20px;text-align:center;background:radial-gradient(ellipse at center,rgba(11,11,15,.25) 15%,rgba(11,11,15,.94) 80%),repeating-linear-gradient(90deg,#0B0B0F 0 44px,rgba(242,238,230,.11) 44px 88px),#0B0B0F;animation:nc-drift 14s linear infinite">
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;padding-left:.35em;text-transform:uppercase;color:#B9B4AC">Opens at nightfall · Closes at dawn</span>
+<div style="background:#0B0B0F;border:1px solid #B08D57;outline:1px solid rgba(176,141,87,.35);outline-offset:7px;padding:clamp(28px,5cqw,64px) clamp(18px,6cqw,88px);box-shadow:0 0 140px 60px rgba(11,11,15,.85);display:flex;flex-direction:column;align-items:center">
+<span style="font-family:Cinzel,serif;font-size:16px;letter-spacing:.6em;padding-left:.6em;text-transform:uppercase;color:#B9B4AC">The</span>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(46px,8cqw,104px);line-height:1;margin:.1em 0 .15em;color:#F2EEE6;white-space:nowrap">Night Circus</span>
+<div style="display:flex;align-items:center;gap:12px"><span style="width:56px;height:1px;background:#B08D57"></span><img src="spider-lily.svg" alt="" style="width:32px;height:32px"><span style="width:56px;height:1px;background:#B08D57"></span></div>
+<span style="margin-top:14px;font-family:Cinzel,serif;font-size:clamp(10px,1.1cqw,14px);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#B08D57">Le Cirque des Rêves</span>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+<span style="display:flex;align-items:center;gap:10px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#B08D57"><span style="width:6px;height:6px;border-radius:50%;background:{{ status.dot }};box-shadow:{{ status.glow }}"></span>{{ status.short }}</span>
+<button style="font-family:Cinzel,serif;font-size:13px;letter-spacing:.35em;padding:12px 16px 12px calc(16px + .35em);text-transform:uppercase;color:#F2EEE6;background:none;border:1px solid rgba(176,141,87,.5);cursor:pointer" style-hover="border-color:#B08D57;box-shadow:0 0 18px rgba(176,141,87,.35)">Step inside</button>
+</div>
+</div>
+</div></div></sc-for></div>
+</div>
+
+<div class="dv-opt" id="1c">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a><span><b>The frosted window.</b> An arched pane of frosted glass with candlelight behind it. Move your cursor over the glass to wipe a clear patch, then press Step inside to break it. Drop a photo of the interior into the arch.</span></div>
+<div class="dv-vps"><sc-for list="{{ L3 }}" as="vp" hint-placeholder-count="3"><div class="dv-vp"><span class="dv-vlabel">{{ vp.label }}</span>
+<div class="dv-card" style="position:relative;width:{{ vp.wpx }};height:{{ vp.hpx }};container-type:size;background:#0B0B0F">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:radial-gradient(ellipse at top,#2B1F33 -20%,transparent 60%),#0B0B0F">
+<span style="font-family:Cinzel,serif;font-size:12px;letter-spacing:.35em;padding-left:.35em;text-transform:uppercase;color:#B08D57">The Menu</span>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(36px,6cqw,64px);line-height:1.05">Five tents stand open</span>
+<span style="font-style:italic;color:#B9B4AC">Choose one, and step closer.</span>
+</div>
+<div data-landing="1" style="position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:radial-gradient(ellipse at center,transparent 40%,#2B1F33 140%),#1A1A1F;cursor:pointer">
+<div onMouseMove="{{ vp.move }}" style="position:relative;width:min(86cqw,560px);height:min(80cqh,660px);border-radius:50% 50% 0 0 / 28% 28% 0 0;overflow:hidden;border:1px solid #B08D57;outline:1px solid rgba(176,141,87,.3);outline-offset:10px;background:#0B0B0F;cursor:default">
+<div style="position:absolute;inset:0"><image-slot id="land-frost-{{ vp.k }}" shape="rect" placeholder="Candlelit café interior, seen through the window"></image-slot></div>
+<div style="position:absolute;inset:0;pointer-events:none;backdrop-filter:blur(18px) saturate(.6);-webkit-backdrop-filter:blur(18px) saturate(.6);background:radial-gradient(ellipse at 0 0,rgba(242,238,230,.26),transparent 42%),radial-gradient(ellipse at 100% 100%,rgba(242,238,230,.2),transparent 45%),radial-gradient(ellipse at 100% 0,rgba(255,255,255,.12),transparent 35%),rgba(26,26,31,.62);-webkit-mask-image:radial-gradient(circle at {{ vp.cx }} {{ vp.cy }},transparent 0,transparent 40px,#000 120px);mask-image:radial-gradient(circle at {{ vp.cx }} {{ vp.cy }},transparent 0,transparent 40px,#000 120px)"></div>
+<div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(176,141,87,.35);pointer-events:none"></div>
+<div style="position:absolute;left:0;right:0;top:34%;height:1px;background:rgba(176,141,87,.35);pointer-events:none"></div>
+<div style="position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px">
+<span style="font-family:Cinzel,serif;font-size:16px;letter-spacing:.6em;padding-left:.6em;text-transform:uppercase;color:#F2EEE6">The</span>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(46px,8cqw,96px);line-height:1;margin:.1em 0 .15em;color:#F2EEE6;white-space:nowrap;text-shadow:0 2px 24px rgba(11,11,15,.6)">Night Circus</span>
+<div style="display:flex;align-items:center;gap:12px"><span style="width:56px;height:1px;background:#B08D57"></span><img src="spider-lily.svg" alt="" style="width:32px;height:32px"><span style="width:56px;height:1px;background:#B08D57"></span></div>
+<span style="margin-top:14px;font-family:Cinzel,serif;font-size:clamp(10px,1.1cqw,14px);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#E9D9B8">Le Cirque des Rêves</span>
+</div>
+<button style="position:absolute;left:50%;bottom:7%;transform:translateX(-50%);font-family:Cinzel,serif;font-size:13px;letter-spacing:.35em;padding:12px 16px 12px calc(16px + .35em);text-transform:uppercase;color:#F2EEE6;background:rgba(11,11,15,.6);border:1px solid rgba(176,141,87,.6);cursor:pointer;white-space:nowrap" style-hover="background:#0B0B0F;border-color:#B08D57">Step inside</button>
+</div>
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;padding-left:.35em;text-transform:uppercase;color:#8A8178">Opens at nightfall · Closes at dawn</span>
+</div>
+</div></div></sc-for></div>
+</div>
+</div>
+
+<h3 class="dv-grp">Categories <small>· the five tents</small></h3>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1d">
+<div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a><span><b>Playbill.</b> An editorial list with very large italic names. The heading sits beside the list on desktop and above it on phones. A soft lamplight follows the row you hover.</span></div>
+<div class="dv-vps"><sc-for list="{{ C1 }}" as="vp" hint-placeholder-count="3"><div class="dv-vp"><span class="dv-vlabel">{{ vp.label }}</span>
+<div class="dv-card" style="position:relative;width:{{ vp.wpx }};height:{{ vp.hpx }};container-type:size;overflow-y:auto;background:radial-gradient(ellipse at top left,#2B1F33 -20%,transparent 55%),#0B0B0F">
+<div style="display:flex;flex-wrap:wrap;gap:clamp(36px,5cqw,88px);padding:clamp(36px,6cqw,88px) clamp(20px,5cqw,80px);align-items:flex-start">
+<header style="flex:1 1 300px;display:flex;flex-direction:column;gap:18px">
+<span style="font-family:Cinzel,serif;font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:#B08D57">The Menu · Tonight</span>
+<h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(46px,6cqw,84px);line-height:1;text-wrap:balance">Five tents stand open</h1>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:56px;height:1px;background:#B08D57"></span><img src="spider-lily.svg" alt="" style="width:26px;height:26px"></div>
+<p style="margin:0;font-style:italic;font-size:19px;color:#B9B4AC;max-width:30ch;text-wrap:pretty">Choose one, and step closer. The lamps stay lit until dawn.</p>
+<span style="display:flex;align-items:center;gap:10px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8A8178"><span style="width:6px;height:6px;border-radius:50%;background:{{ status.dot }};box-shadow:{{ status.glow }}"></span>{{ status.short }}</span>
+</header>
+<ol style="flex:2 1 440px;list-style:none;margin:0;padding:0;border-top:1px solid rgba(176,141,87,.35)">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="5"><li style="border-bottom:1px solid rgba(176,141,87,.35)">
+<a href="#1g" style="display:grid;grid-template-columns:clamp(40px,5cqw,72px) minmax(0,1fr) auto;align-items:center;column-gap:clamp(12px,2cqw,24px);padding:clamp(18px,2.6cqh,30px) 12px;text-decoration:none;color:#F2EEE6;transition:background .4s" style-hover="background:radial-gradient(ellipse 60% 120% at 25% 50%,rgba(176,141,87,.16),transparent 70%)">
+<span style="font-family:Cinzel,serif;font-size:16px;letter-spacing:.15em;color:#B08D57;text-align:center">{{ c.numeral }}</span>
+<span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(30px,4cqw,54px);line-height:1.05">{{ c.name }}</span><span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#B9B4AC">{{ c.subtitle }}</span></span>
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8A8178;white-space:nowrap">{{ c.count }} →</span>
+</a></li></sc-for>
+</ol>
+</div>
+</div></div></sc-for></div>
+</div>
+
+<div class="dv-opt" id="1e">
+<div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a><span><b>The tent row.</b> Each category is a striped tent with gilt beads under the peak and a plaque on a dark canvas. The middle tent stands tallest, and a tent rises when you hover it. On a phone the row becomes a stack of tents.</span></div>
+<div class="dv-vps"><sc-for list="{{ C2 }}" as="vp" hint-placeholder-count="3"><div class="dv-vp"><span class="dv-vlabel">{{ vp.label }}</span>
+<div class="dv-card" style="position:relative;width:{{ vp.wpx }};height:{{ vp.hpx }};container-type:size;overflow-y:auto;background:radial-gradient(ellipse at top,#2B1F33 -20%,transparent 60%),#0B0B0F">
+<div style="display:flex;flex-direction:column;gap:clamp(32px,5cqh,56px);padding:clamp(36px,6cqh,64px) clamp(20px,4cqw,64px);min-height:100%;justify-content:center">
+<header style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
+<span style="font-family:Cinzel,serif;font-size:12px;letter-spacing:.35em;padding-left:.35em;text-transform:uppercase;color:#B08D57">The Menu</span>
+<h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(40px,5cqw,64px);line-height:1.05">Five tents stand open</h1>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:56px;height:1px;background:#B08D57"></span><img src="spider-lily.svg" alt="" style="width:26px;height:26px"><span style="width:56px;height:1px;background:#B08D57"></span></div>
+<p style="margin:0;font-style:italic;color:#B9B4AC">Choose one, and step closer.</p>
+</header>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:clamp(14px,1.6cqw,22px);align-items:end">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+<a href="#1h" style="display:flex;flex-direction:column;text-decoration:none;color:#F2EEE6;transition:transform .5s ease,filter .5s ease" style-hover="transform:translateY(-10px);filter:drop-shadow(0 12px 28px rgba(176,141,87,.25))">
+<div style="height:calc({{ c.pk }} * clamp(54px,9cqw,116px));clip-path:polygon(50% 0,100% 100%,0 100%);background:repeating-linear-gradient(90deg,rgba(242,238,230,.86) 0 11px,#1A1A1F 11px 22px)"></div>
+<div style="height:12px;background:radial-gradient(circle at 50% 0,#B08D57 0 4px,transparent 5px) 0 0/22px 12px repeat-x"></div>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;text-align:center;padding:clamp(24px,4cqh,44px) 14px 26px;min-height:clamp(150px,30cqh,340px);border:1px solid rgba(176,141,87,.35);border-top:none;background:linear-gradient(to bottom,rgba(11,11,15,.35),#0B0B0F 85%),repeating-linear-gradient(90deg,rgba(242,238,230,.1) 0 11px,#0B0B0F 11px 22px)">
+<span style="font-family:Cinzel,serif;font-size:15px;letter-spacing:.15em;color:#B08D57">{{ c.numeral }}</span>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(26px,2.4cqw,34px);line-height:1.05;text-wrap:balance">{{ c.name }}</span>
+<span style="font-family:Cinzel,serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#B9B4AC">{{ c.subtitle }}</span>
+<span style="margin-top:8px;font-family:Cinzel,serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#8A8178">Enter →</span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</div></div></sc-for></div>
+</div>
+
+<div class="dv-opt" id="1f">
+<div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a><span><b>The clock dial.</b> The five tents sit around a brass clock face. Hover or tap one and the hand turns to it, while the panel beside the clock lists what that tent serves. The spider lily sits at the centre.</span></div>
+<div class="dv-vps"><sc-for list="{{ C3 }}" as="vp" hint-placeholder-count="3"><div class="dv-vp"><span class="dv-vlabel">{{ vp.label }}</span>
+<div class="dv-card" style="position:relative;width:{{ vp.wpx }};height:{{ vp.hpx }};container-type:size;overflow-y:auto;background:radial-gradient(circle at 35% 50%,#2B1F33 -10%,transparent 55%),#0B0B0F">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(32px,6cqw,96px);padding:clamp(32px,5cqh,56px) clamp(20px,4cqw,64px);min-height:100%">
+<div style="position:relative;flex:none;width:min(84cqw,70cqh,600px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(176,141,87,.7);box-shadow:inset 0 0 0 10px #0B0B0F,inset 0 0 0 11px rgba(176,141,87,.3),0 0 80px rgba(43,31,51,.8)">
+<sc-for list="{{ ticks }}" as="t" hint-placeholder-count="12"><div style="position:absolute;inset:0;transform:{{ t.rot }};pointer-events:none"><div style="position:absolute;left:50%;top:18px;width:1px;height:{{ t.len }};background:#B08D57"></div></div></sc-for>
+<div style="position:absolute;left:50%;top:50%;width:1px;height:30%;background:linear-gradient(to top,#B08D57,#F2EEE6);transform-origin:50% 100%;transform:{{ vp.hand }};transition:transform .9s cubic-bezier(.5,1.6,.4,1);pointer-events:none"></div>
+<img src="spider-lily.svg" alt="" style="position:absolute;left:50%;top:50%;width:13%;height:13%;transform:translate(-50%,-56%);pointer-events:none">
+<sc-for list="{{ vp.labels }}" as="l" hint-placeholder-count="5">
+<button onMouseEnter="{{ l.on }}" onClick="{{ l.on }}" style="position:absolute;left:{{ l.left }};top:{{ l.top }};transform:translate(-50%,-50%);width:30%;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;cursor:pointer;color:{{ l.color }};transition:color .4s;padding:6px">
+<span style="font-family:Cinzel,serif;font-size:clamp(11px,1.2cqw,14px);letter-spacing:.15em;color:#B08D57">{{ l.numeral }}</span>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(15px,2.2cqmin,24px);line-height:1.05;text-wrap:balance">{{ l.name }}</span>
+</button>
+</sc-for>
+</div>
+<div style="flex:1 1 300px;max-width:420px;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:Cinzel,serif;font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:#B08D57">The Menu · {{ vp.cur.numeral }}</span>
+<h2 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(40px,4.4cqw,60px);line-height:1">{{ vp.cur.name }}</h2>
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#B9B4AC">{{ vp.cur.subtitle }}</span>
+<ul style="list-style:none;margin:10px 0 0;padding:0;border-top:1px solid rgba(176,141,87,.3)">
+<sc-for list="{{ vp.cur.items }}" as="it" hint-placeholder-count="4"><li style="padding:10px 0;border-bottom:1px solid rgba(176,141,87,.18);font-size:18px;color:#B9B4AC">{{ it.name }}</li></sc-for>
+</ul>
+<a href="#1i" style="align-self:flex-start;margin-top:8px;font-family:Cinzel,serif;font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:#F2EEE6;text-decoration:none;padding:12px 16px;border:1px solid rgba(176,141,87,.5)" style-hover="border-color:#B08D57;box-shadow:0 0 18px rgba(176,141,87,.3)">Step closer →</a>
+</div>
+</div>
+</div></div></sc-for></div>
+</div>
+</div>
+
+<h3 class="dv-grp">Item gallery <small>· click the arrows, panels or index</small></h3>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1g">
+<div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a><span><b>Catalogue spread.</b> A refined version of the current build. Each item gets a full panel with the photo beside the words. Items you have passed fade into the dark, and the brass hairline arrows glow on hover. On phones you swipe.</span></div>
+<div class="dv-vps"><sc-for list="{{ G1 }}" as="vp" hint-placeholder-count="3"><div class="dv-vp"><span class="dv-vlabel">{{ vp.label }}</span>
+<div class="dv-card" style="position:relative;width:{{ vp.wpx }};height:{{ vp.hpx }};container-type:size;display:flex;flex-direction:column;background:radial-gradient(ellipse at bottom,#2B1F33 -30%,transparent 55%),#0B0B0F">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,3cqw,40px) 0">
+<a href="#1d" style="font-family:Cinzel,serif;font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:#B9B4AC;text-decoration:none" style-hover="color:#F2EEE6">← All tents</a>
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;color:#8A8178">{{ vp.count }}</span>
+</div>
+<header style="text-align:center;padding:8px 20px 0">
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;padding-left:.35em;text-transform:uppercase;color:#B08D57">I · Hot coffee &amp; tea</span>
+<h1 style="margin:6px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(34px,4cqw,48px);line-height:1.05">Nightfall Brews</h1>
+</header>
+<div style="position:relative;flex:1;min-height:0;overflow:hidden">
+<div style="display:flex;height:100%;transform:{{ vp.tx }};transition:transform .9s cubic-bezier(.2,.7,.2,1)">
+<sc-for list="{{ vp.items }}" as="it" hint-placeholder-count="4">
+<article onClick="{{ it.go }}" style="flex:0 0 {{ vp.pw }};display:flex;align-items:center;justify-content:center;padding:16px clamp(8px,2cqw,24px);opacity:{{ it.op }};transition:opacity .9s ease;cursor:{{ it.cur }}">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(20px,4cqw,56px)">
+<div style="position:relative;height:min(46cqh,440px);aspect-ratio:4/5;max-width:100%;border:1px solid rgba(176,141,87,.45);background:radial-gradient(ellipse at center,transparent 30%,rgba(11,11,15,.85) 100%),repeating-linear-gradient(90deg,#0B0B0F 0 22px,rgba(242,238,230,.13) 22px 44px),#0B0B0F"><image-slot id="{{ it.slot }}" shape="rect" src="{{ it.image }}" placeholder="{{ it.ph }}"></image-slot></div>
+<div style="flex:1 1 240px;max-width:380px;display:flex;flex-direction:column;gap:10px">
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;color:#B08D57">{{ it.num }}<span style="color:#8A8178"> / {{ vp.total }}</span></span>
+<h2 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4cqw,44px);line-height:1.05">{{ it.name }}</h2>
+<p style="margin:0;font-size:18px;line-height:1.45;color:#B9B4AC;text-wrap:pretty">{{ it.description }}</p>
+<span style="margin-top:6px;font-family:Cinzel,serif;font-size:16px;letter-spacing:.15em;color:#B08D57">{{ it.priceTxt }}</span>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ vp.ptr }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ vp.prev }}" aria-label="Previous item" style="position:absolute;left:16px;top:50%;transform:translateY(-50%);width:72px;height:72px;display:grid;place-items:center;background:none;border:none;color:#B08D57;opacity:{{ vp.pOp }};cursor:pointer;transition:color .4s,filter .4s,opacity .4s" style-hover="color:#F2EEE6;filter:drop-shadow(0 0 6px rgba(176,141,87,.7))"><svg viewBox="0 0 64 32" style="width:52px;overflow:visible"><path d="M58 16 H8 M18 6 L8 16 L18 26" style="fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"></path><circle cx="60" cy="16" r="1.6" style="fill:currentColor"></circle></svg></button>
+<button onClick="{{ vp.next }}" aria-label="Next item" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);width:72px;height:72px;display:grid;place-items:center;background:none;border:none;color:#B08D57;opacity:{{ vp.nOp }};cursor:pointer;transition:color .4s,filter .4s,opacity .4s" style-hover="color:#F2EEE6;filter:drop-shadow(0 0 6px rgba(176,141,87,.7))"><svg viewBox="0 0 64 32" style="width:52px;overflow:visible;transform:scaleX(-1)"><path d="M58 16 H8 M18 6 L8 16 L18 26" style="fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"></path><circle cx="60" cy="16" r="1.6" style="fill:currentColor"></circle></svg></button>
+</sc-if>
+</div>
+<sc-if value="{{ vp.phone }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;justify-content:center;align-items:center;gap:10px;padding:0 0 22px">
+<sc-for list="{{ vp.items }}" as="it" hint-placeholder-count="4"><button onClick="{{ it.go }}" aria-label="Go to item" style="width:{{ it.dw }};height:6px;padding:0;border:none;border-radius:3px;background:{{ it.dc }};transition:width .4s,background .4s;cursor:pointer"></button></sc-for>
+<span style="margin-left:8px;font-style:italic;font-size:15px;color:#8A8178">swipe</span>
+</div>
+</sc-if>
+</div></div></sc-for></div>
+</div>
+
+<div class="dv-opt" id="1h">
+<div class="dv-olabel"><a class="dv-oid" href="#1h">1h</a><span><b>Admit one.</b> Each item is a numbered paper ticket in Moonlit Ivory with a perforated stub. The ticket in front sits straight, and the ones around it tilt like cards spread on a table. The ticket from the brand identity becomes the menu.</span></div>
+<div class="dv-vps"><sc-for list="{{ G2 }}" as="vp" hint-placeholder-count="3"><div class="dv-vp"><span class="dv-vlabel">{{ vp.label }}</span>
+<div class="dv-card" style="position:relative;width:{{ vp.wpx }};height:{{ vp.hpx }};container-type:size;display:flex;flex-direction:column;background:radial-gradient(ellipse at center,#2B1F33 -10%,transparent 60%),#1A1A1F">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,3cqw,40px) 0">
+<a href="#1e" style="font-family:Cinzel,serif;font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:#B9B4AC;text-decoration:none" style-hover="color:#F2EEE6">← All tents</a>
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;color:#8A8178">{{ vp.count }}</span>
+</div>
+<header style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:8px 20px 0">
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;padding-left:.35em;text-transform:uppercase;color:#B08D57">III · Pastries &amp; sweets</span>
+<h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(34px,4cqw,48px);line-height:1.05">The Bake Tent</h1>
+</header>
+<div style="position:relative;flex:1;min-height:0;overflow:hidden">
+<div style="display:flex;align-items:center;height:100%;transform:{{ vp.tx }};transition:transform .9s cubic-bezier(.2,.7,.2,1)">
+<sc-for list="{{ vp.items }}" as="it" hint-placeholder-count="4">
+<article onClick="{{ it.go }}" style="flex:0 0 {{ vp.tw }};margin-right:36px;display:flex;flex-wrap:wrap;background:#F2EEE6;color:#0B0B0F;transform:rotate({{ it.rot }});opacity:{{ it.op }};transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s;box-shadow:0 30px 70px rgba(0,0,0,.55);cursor:{{ it.cur }}">
+<div style="position:relative;flex:1 1 220px;min-height:clamp(170px,30cqh,320px);margin:12px;border:1px solid rgba(11,11,15,.15)"><image-slot id="{{ it.slot }}" shape="rect" placeholder="{{ it.ph }}"></image-slot></div>
+<div style="flex:1.4 1 240px;display:flex;flex-direction:column;gap:10px;padding:clamp(18px,3cqw,34px) clamp(18px,2.4cqw,28px)">
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#6E6A66">Le Cirque des Rêves</span>
+<h2 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(28px,3.2cqw,42px);line-height:1.05">{{ it.name }}</h2>
+<p style="margin:0;font-size:17px;line-height:1.45;color:#3A3833;text-wrap:pretty">{{ it.description }}</p>
+<span style="margin-top:auto;padding-top:10px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#6E6A66">Dusk → Dawn · No. {{ it.no }}</span>
+</div>
+<div style="flex:1 0 110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px;border-left:{{ vp.sbl }};border-top:{{ vp.sbt }}">
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:26px;line-height:1">Admit</span>
+<span style="font-family:Cinzel,serif;font-size:12px;letter-spacing:.4em;padding-left:.4em;text-transform:uppercase">One</span>
+<span style="margin-top:6px;font-family:Cinzel,serif;font-size:13px;letter-spacing:.15em;color:#6E6A66">{{ it.num }}</span>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ vp.ptr }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ vp.prev }}" aria-label="Previous item" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:72px;height:72px;display:grid;place-items:center;background:none;border:none;color:#B08D57;opacity:{{ vp.pOp }};cursor:pointer;transition:color .4s,filter .4s,opacity .4s" style-hover="color:#F2EEE6;filter:drop-shadow(0 0 6px rgba(176,141,87,.7))"><svg viewBox="0 0 64 32" style="width:52px;overflow:visible"><path d="M58 16 H8 M18 6 L8 16 L18 26" style="fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"></path><circle cx="60" cy="16" r="1.6" style="fill:currentColor"></circle></svg></button>
+<button onClick="{{ vp.next }}" aria-label="Next item" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);width:72px;height:72px;display:grid;place-items:center;background:none;border:none;color:#B08D57;opacity:{{ vp.nOp }};cursor:pointer;transition:color .4s,filter .4s,opacity .4s" style-hover="color:#F2EEE6;filter:drop-shadow(0 0 6px rgba(176,141,87,.7))"><svg viewBox="0 0 64 32" style="width:52px;overflow:visible;transform:scaleX(-1)"><path d="M58 16 H8 M18 6 L8 16 L18 26" style="fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"></path><circle cx="60" cy="16" r="1.6" style="fill:currentColor"></circle></svg></button>
+</sc-if>
+</div>
+<div style="display:flex;justify-content:center;align-items:center;gap:10px;padding:0 0 22px">
+<img src="spider-lily.svg" alt="" style="width:22px;height:22px">
+<span style="font-style:italic;font-size:15px;color:#8A8178">{{ vp.hint }}</span>
+</div>
+</div></div></sc-for></div>
+</div>
+
+<div class="dv-opt" id="1i">
+<div class="dv-olabel"><a class="dv-oid" href="#1i">1i</a><span><b>Candlelit still life.</b> The photograph fills the screen and cross-fades with a slow push-in. The words sit in the shadow at the bottom, and a running index of the tent's items lets you jump to any of them.</span></div>
+<div class="dv-vps"><sc-for list="{{ G3 }}" as="vp" hint-placeholder-count="3"><div class="dv-vp"><span class="dv-vlabel">{{ vp.label }}</span>
+<div class="dv-card" style="position:relative;width:{{ vp.wpx }};height:{{ vp.hpx }};container-type:size;background:#0B0B0F">
+<sc-for list="{{ vp.items }}" as="it" hint-placeholder-count="4"><div style="position:absolute;inset:0;opacity:{{ it.show }};transform:scale({{ it.sc }});transition:opacity 1.2s ease,transform 6s ease-out;pointer-events:{{ it.pe }};background:repeating-linear-gradient(90deg,#0B0B0F 0 22px,rgba(242,238,230,.06) 22px 44px)"><image-slot id="{{ it.slot }}" shape="rect" placeholder="{{ it.ph }}"></image-slot></div></sc-for>
+<div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,#0B0B0F 6%,rgba(11,11,15,.82) 34%,rgba(11,11,15,0) 62%),linear-gradient(to bottom,rgba(11,11,15,.75),rgba(11,11,15,0) 20%),radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(43,31,51,.6) 110%)"></div>
+<div style="position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(20px,3cqw,40px);pointer-events:none">
+<a href="#1f" style="pointer-events:auto;font-family:Cinzel,serif;font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:#B9B4AC;text-decoration:none" style-hover="color:#F2EEE6">← All tents</a>
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#B08D57;text-align:right">V · Omens &amp; Curiosities</span>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(24px,4cqw,64px);padding:clamp(20px,4cqw,56px);pointer-events:none">
+<div style="flex:1 1 320px;display:flex;flex-direction:column;gap:12px;max-width:640px">
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;color:#B08D57">{{ vp.cur.num }}<span style="color:#8A8178"> / {{ vp.total }}</span></span>
+<h2 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(40px,6cqw,88px);line-height:.98;text-wrap:balance">{{ vp.cur.name }}</h2>
+<p style="margin:0;font-size:clamp(17px,1.5cqw,20px);line-height:1.45;color:#B9B4AC;max-width:36ch;text-wrap:pretty">{{ vp.cur.description }}</p>
+</div>
+<ol style="flex:0 1 300px;list-style:none;margin:0;padding:0;border-top:1px solid rgba(176,141,87,.35);pointer-events:auto">
+<sc-for list="{{ vp.items }}" as="it" hint-placeholder-count="4"><li style="border-bottom:1px solid rgba(176,141,87,.2)"><button onClick="{{ it.go }}" style="width:100%;display:flex;align-items:baseline;gap:14px;padding:10px 4px;background:none;border:none;cursor:pointer;text-align:left;color:{{ it.col }};opacity:{{ it.op }};transition:opacity .6s,color .6s" style-hover="color:#F2EEE6;opacity:1"><span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.2em;color:#B08D57;width:22px">{{ it.num }}</span><span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;line-height:1.2">{{ it.name }}</span></button></li></sc-for>
+</ol>
+</div>
+</div></div></sc-for></div>
+</div>
+</div>
+
+<h3 class="dv-grp">Footer <small>· hours, where to find us, how to send word</small></h3>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1j">
+<div class="dv-olabel"><a class="dv-oid" href="#1j">1j</a><span><b>Ticket stub.</b> Three quiet columns end in a real paper ticket. The lily sits on its stub.</span></div>
+<div class="dv-vps"><sc-for list="{{ F }}" as="vp" hint-placeholder-count="3"><div class="dv-vp"><span class="dv-vlabel">{{ vp.label }}</span>
+<div class="dv-card" style="width:{{ vp.wpx }};container-type:inline-size;background:#0B0B0F">
+<footer style="padding:clamp(44px,5cqw,64px) clamp(20px,4cqw,56px) 36px;color:#B9B4AC;border-top:1px solid rgba(176,141,87,.35);font-size:16px;line-height:1.5">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:40px;max-width:1100px;margin:0 auto">
+<section style="display:flex;flex-direction:column;gap:4px"><span style="margin-bottom:10px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#B08D57">Hours</span><span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:22px;color:#F2EEE6">Opens at nightfall · Closes at dawn</span><span>Nightly, 7 pm until 4 am</span><span style="margin-top:8px;font-style:italic;color:#8A8178">The final hour belongs to the Dawn Closing Cup.</span></section>
+<section style="display:flex;flex-direction:column;gap:4px"><span style="margin-bottom:10px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#B08D57">Find us</span><span>The field beyond the old rail yard</span><span>Look for the striped tents</span><span style="margin-top:8px;font-style:italic;color:#8A8178">Follow the lanterns once the sun is down.</span></section>
+<section style="display:flex;flex-direction:column;gap:4px"><span style="margin-bottom:10px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#B08D57">Send word</span><a href="mailto:hello@example.com">hello@example.com</a><span style="margin-top:8px"><span style="color:#8A8178">Instagram:</span> @lecirquedesreves</span><span><span style="color:#8A8178">TikTok:</span> @thenightcircuscafe</span></section>
+</div>
+<div style="display:flex;max-width:520px;margin:52px auto 0;background:#F2EEE6;color:#0B0B0F;box-shadow:0 20px 50px rgba(0,0,0,.5)">
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;padding:20px 24px"><span style="font-family:Cinzel,serif;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#6E6A66">Le Cirque des Rêves</span><span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:34px;line-height:1">Admit One</span><span style="font-family:Cinzel,serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#6E6A66">Dusk → Dawn · No. 0013</span></div>
+<div style="flex:0 0 96px;display:grid;place-items:center;border-left:2px dashed rgba(11,11,15,.28)"><img src="spider-lily.svg" alt="" style="width:52px;height:52px"></div>
+</div>
+<p style="margin:20px 0 0;text-align:center;font-size:14px;font-style:italic;color:#8A8178">A portfolio piece. The Night Circus café is imagined.</p>
+</footer>
+</div></div></sc-for></div>
+</div>
+
+<div class="dv-opt" id="1k">
+<div class="dv-olabel"><a class="dv-oid" href="#1k">1k</a><span><b>The night clock.</b> The footer tells you whether the tents are open right now. A diamond marker moves along the night from 7 pm to 4 am, and the last hour is marked in ivory.</span></div>
+<div class="dv-vps"><sc-for list="{{ F }}" as="vp" hint-placeholder-count="3"><div class="dv-vp"><span class="dv-vlabel">{{ vp.label }}</span>
+<div class="dv-card" style="width:{{ vp.wpx }};container-type:inline-size;background:#0B0B0F">
+<footer style="padding:clamp(44px,5cqw,72px) clamp(20px,4cqw,56px) 32px;color:#B9B4AC;border-top:1px solid rgba(176,141,87,.35);font-size:16px;line-height:1.5;background:radial-gradient(ellipse at bottom left,#2B1F33 -30%,transparent 60%),#0B0B0F">
+<div style="display:flex;flex-wrap:wrap;gap:clamp(40px,6cqw,96px);max-width:1140px;margin:0 auto">
+<div style="flex:2 1 360px;display:flex;flex-direction:column;gap:12px">
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#B08D57">Tonight · {{ status.time }}</span>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(38px,4.6cqw,60px);line-height:1;color:#F2EEE6">{{ status.line }}</span>
+<p style="margin:0;max-width:44ch;text-wrap:pretty">{{ status.sub }}</p>
+<div style="position:relative;margin-top:30px;height:1px;background:rgba(176,141,87,.5)">
+<div style="position:absolute;right:0;top:-1px;width:11.1%;height:3px;background:#F2EEE6"></div>
+<div style="position:absolute;left:{{ status.pct }};top:-7px;width:14px;height:14px;transform:translateX(-50%) rotate(45deg);border:1px solid #F2EEE6;background:#0B0B0F;box-shadow:{{ status.glow }};transition:left .6s"></div>
+</div>
+<div style="display:flex;justify-content:space-between;font-family:Cinzel,serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8A8178"><span>7 pm</span><span>10 pm</span><span>1 am</span><span style="color:#F2EEE6">3 am – 4 am</span></div>
+</div>
+<div style="flex:1 1 240px;display:flex;flex-direction:column;gap:28px">
+<section style="display:flex;flex-direction:column;gap:2px"><span style="margin-bottom:8px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#B08D57">Find us</span><span>The field beyond the old rail yard.</span><span>Look for the striped tents.</span><span style="margin-top:6px;font-style:italic;color:#8A8178">Follow the lanterns once the sun is down.</span></section>
+<section style="display:flex;flex-direction:column;gap:2px"><span style="margin-bottom:8px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#B08D57">Send word</span><a href="mailto:hello@example.com">hello@example.com</a><span>@lecirquedesreves · @thenightcircuscafe</span></section>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;max-width:1140px;margin:48px auto 0;padding-top:20px;border-top:1px dashed #2A2A30;color:#8A8178">
+<span style="display:flex;align-items:center;gap:10px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase"><img src="spider-lily.svg" alt="" style="width:22px;height:22px">Dusk → Dawn · No. 0013</span>
+<span style="font-size:14px;font-style:italic">A portfolio piece. The Night Circus café is imagined.</span>
+</div>
+</footer>
+</div></div></sc-for></div>
+</div>
+
+<div class="dv-opt" id="1l">
+<div class="dv-olabel"><a class="dv-oid" href="#1l">1l</a><span><b>Under the awning.</b> The page ends beneath a scalloped stripe awning. Below it sits one centred column, like the last card in a programme.</span></div>
+<div class="dv-vps"><sc-for list="{{ F }}" as="vp" hint-placeholder-count="3"><div class="dv-vp"><span class="dv-vlabel">{{ vp.label }}</span>
+<div class="dv-card" style="width:{{ vp.wpx }};container-type:inline-size;background:#0B0B0F">
+<footer style="color:#B9B4AC;font-size:16px;line-height:1.5;text-align:center;background:radial-gradient(ellipse at top,#2B1F33 -40%,transparent 50%),#0B0B0F">
+<div style="height:clamp(52px,6cqw,76px);background:repeating-linear-gradient(90deg,rgba(242,238,230,.84) 0 44px,#1A1A1F 44px 88px);-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 22px) no-repeat,radial-gradient(circle 22px at 22px 0,#000 98%,transparent) bottom/44px 22px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 22px) no-repeat,radial-gradient(circle 22px at 22px 0,#000 98%,transparent) bottom/44px 22px repeat-x"></div>
+<div style="max-width:640px;margin:0 auto;padding:48px 24px 36px;display:flex;flex-direction:column;align-items:center;gap:16px">
+<img src="spider-lily.svg" alt="" style="width:44px;height:44px">
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(28px,3cqw,36px);line-height:1.1;color:#F2EEE6;text-wrap:balance">Opens at nightfall · Closes at dawn</span>
+<span>Nightly, 7 pm until 4 am. The final hour belongs to the Dawn Closing Cup.</span>
+<span style="width:70px;height:1px;background:#B08D57;margin:8px 0"></span>
+<span style="font-family:Cinzel,serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#B08D57">Find us</span>
+<span style="text-wrap:balance">The field beyond the old rail yard. Look for the striped tents.</span>
+<span style="font-style:italic;color:#8A8178">Follow the lanterns once the sun is down.</span>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:10px"><a href="mailto:hello@example.com">hello@example.com</a><span>Instagram @lecirquedesreves</span><span>TikTok @thenightcircuscafe</span></div>
+<span style="margin-top:22px;font-family:Cinzel,serif;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:#8A8178">Dusk → Dawn · No. 0013</span>
+<span style="font-size:14px;font-style:italic;color:#8A8178">A portfolio piece. The Night Circus café is imagined.</span>
+</div>
+</footer>
+</div></div></sc-for></div>
+</div>
+</div>
+
+<p class="dv-next">Try next: “take <a class="dv-oid" href="#1c">1c</a> into <a class="dv-oid" href="#1f">1f</a> into <a class="dv-oid" href="#1i">1i</a> as one flow” · “make the <a class="dv-oid" href="#1h">1h</a> tickets swipe on phones” · “new landing directions with more motion”</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;spokes&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:13,&quot;min&quot;:7,&quot;max&quot;:21,&quot;step&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;clock&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;open&quot;,&quot;closed&quot;,&quot;live&quot;],&quot;default&quot;:&quot;open&quot;,&quot;tsType&quot;:&quot;'open'|'closed'|'live'&quot;,&quot;section&quot;:&quot;Café clock&quot;}}">
+const MENU = [
+ {id:'nightfall-brews',numeral:'I',name:'Nightfall Brews',subtitle:'Hot coffee & tea',items:[
+  {id:'the-midnight-ink',name:'The Midnight Ink',description:'A double espresso, black as the sky over the tents.',price:'$7',image:'images/Midnight-Ink.jpg'},
+  {id:'clockwork-cortado',name:'Clockwork Cortado',description:'A cortado with brown butter and a pinch of sea salt, served with a brass spoon.'},
+  {id:'bonfire-latte',name:'Bonfire Latte',description:'A smoked-caramel latte with a dusting of charred cinnamon.'},
+  {id:'witching-hour-chai',name:'Witching Hour Chai',description:'A black-tea chai with clove and star anise, plus a quiet swirl of blackcurrant.'}]},
+ {id:'the-ice-garden',numeral:'II',name:'The Ice Garden',subtitle:'Cold drinks',items:[
+  {id:'frostbound-cold-brew',name:'Frostbound Cold Brew',description:'Cold brew poured over clear ice with silvery vanilla cream.'},
+  {id:'starlight-tonic',name:'Starlight Tonic',description:'Espresso over tonic water with a twist of white grapefruit.'},
+  {id:'spider-lily-soda',name:'Spider Lily Soda',description:"A hibiscus and pomegranate soda, the menu's only red drink."},
+  {id:'ghost-of-a-milkshake',name:'Ghost of a Milkshake',description:'A pale vanilla-bean shake with a ring of meringue around the rim.'}]},
+ {id:'the-bake-tent',numeral:'III',name:'The Bake Tent',subtitle:'Pastries & sweets',items:[
+  {id:'striped-tent-shortbread',name:'Striped Tent Shortbread',description:'Black cocoa and butter shortbread in alternating stripes.'},
+  {id:'candle-wax-madeleines',name:'Candle Wax Madeleines',description:'Honey-and-browned-butter madeleines, still warm.'},
+  {id:'the-wishing-tree-tart',name:'The Wishing Tree Tart',description:'A spiced apple tart topped with a brûléed crust.'},
+  {id:'dried-blood-velvet-cake',name:'Dried Blood Velvet Cake',description:'A dark cherry and black cocoa cake with bone-white frosting.'}]},
+ {id:'midnight-fare',numeral:'IV',name:'Midnight Fare',subtitle:'Savoury',items:[
+  {id:'the-fortune-tellers-toast',name:"The Fortune Teller's Toast",description:'Sourdough with whipped feta, fig and black pepper honey.'},
+  {id:'grave-moss-sandwich',name:'Grave Moss Sandwich',description:'Pesto, roasted courgette and mozzarella on charcoal bread.'},
+  {id:'lamplighters-pie',name:"Lamplighter's Pie",description:'A mushroom and thyme pot pie with a gilded crust.'},
+  {id:'the-contortionist',name:'The Contortionist',description:'A cheese-and-onion twisted pretzel with dark mustard.'}]},
+ {id:'omens-and-curiosities',numeral:'V',name:'Omens & Curiosities',subtitle:'Signatures & small things',items:[
+  {id:'admit-one',name:'Admit One',description:'A tasting flight of three mini drinks, served with a numbered paper ticket.'},
+  {id:'the-mirror-that-answers-late',name:'The Mirror That Answers Late',description:'A black sesame latte that slowly turns grey as the milk settles.'},
+  {id:'threshold-truffles',name:'Threshold Truffles',description:'Dark chocolate truffles, with one hidden chilli truffle in every box.'},
+  {id:'dawn-closing-cup',name:'Dawn Closing Cup',description:'A last-order hot chocolate, served only in the final hour before close.'}]}
+];
+const VPS = [
+ {k:'d',label:'Desktop · 1280 × 800',w:1280,h:800,desk:true,ptr:true,phone:false},
+ {k:'t',label:'Tablet · 768 × 1024',w:768,h:1024,ptr:true,phone:false},
+ {k:'p',label:'Phone · 390 × 844',w:390,h:844,ptr:false,phone:true}
+].map(v=>({...v,wpx:v.w+'px',hpx:v.h+'px'}));
+const pad = n => String(n).padStart(2,'0');
+const rnd = (a,b) => a + Math.random()*(b-a);
+
+class Component extends DCLogic {
+  state = { s:{}, now: Date.now() };
+  g(k,d){ const v=this.state.s[k]; return v===undefined?d:v; }
+  set(k,v){ this.setState(st=>({ s:{...st.s,[k]:v} })); }
+
+  componentDidMount(){
+    this._t = setInterval(()=>this.setState({now:Date.now()}),30000);
+    this._click = e => {
+      const el = e.target.closest && e.target.closest('[data-landing]');
+      if (!el || el.dataset.busy || e.target.closest('image-slot')) return;
+      if (el.querySelector('image-slot') && !e.target.closest('button')) return;
+      this.shatter(el,e);
+    };
+    document.addEventListener('click',this._click);
+  }
+  componentWillUnmount(){ clearInterval(this._t); document.removeEventListener('click',this._click); }
+
+  fracture(impact,width,height,SPOKES){
+    const RINGS=5;
+    const reach=Math.hypot(Math.max(impact.x,width-impact.x),Math.max(impact.y,height-impact.y))*1.25;
+    const step=Math.PI*2/SPOKES, start=rnd(0,step);
+    const angles=Array.from({length:SPOKES},(_,i)=>start+i*step+rnd(-.32,.32)*step);
+    const ringR=r=>reach*Math.pow(r/RINGS,1.55);
+    const pts=[];
+    for(let r=0;r<=RINGS;r++) pts.push(angles.map(a=>{
+      if(r===0) return {x:impact.x,y:impact.y};
+      const outer=r===RINGS, sp=ringR(r)-ringR(r-1);
+      const rad=ringR(r)+(outer?0:rnd(-.22,.22)*sp), w=outer?0:rnd(-.08,.08);
+      return {x:impact.x+Math.cos(a+w)*rad,y:impact.y+Math.sin(a+w)*rad};
+    }));
+    const maxD=Math.hypot(width,height), out=[];
+    for(let r=0;r<RINGS;r++) for(let s=0;s<SPOKES;s++){
+      const n=(s+1)%SPOKES;
+      const poly=r===0?[pts[0][s],pts[1][s],pts[1][n]]:[pts[r][s],pts[r+1][s],pts[r+1][n],pts[r][n]];
+      const xs=poly.map(p=>p.x), ys=poly.map(p=>p.y);
+      const left=Math.max(0,Math.floor(Math.min(...xs))), top=Math.max(0,Math.floor(Math.min(...ys)));
+      const right=Math.min(width,Math.ceil(Math.max(...xs))), bottom=Math.min(height,Math.ceil(Math.max(...ys)));
+      if(right-left<1||bottom-top<1) continue;
+      const cx=xs.reduce((a,b)=>a+b,0)/xs.length, cy=ys.reduce((a,b)=>a+b,0)/ys.length;
+      const dx=cx-impact.x, dy=cy-impact.y, d=Math.hypot(dx,dy)||1;
+      out.push({box:{left,top,width:right-left,height:bottom-top},points:poly.map(p=>({x:p.x-left,y:p.y-top})),origin:{x:cx-left,y:cy-top},away:{x:dx/d,y:dy/d},near:Math.min(1,d/maxD)});
+    }
+    return out;
+  }
+
+  shatter(el,e){
+    const W=el.offsetWidth, H=el.offsetHeight, r=el.getBoundingClientRect(), sc=r.width/W||1;
+    let x=(e.clientX-r.left)/sc, y=(e.clientY-r.top)/sc;
+    if(e.detail===0){x=W/2;y=H/2;}
+    el.dataset.busy='1';
+    const restore=()=>setTimeout(()=>{
+      el.style.visibility='';
+      el.animate([{opacity:0},{opacity:1}],{duration:1000,easing:'ease-out'}).finished.then(()=>{delete el.dataset.busy;});
+    },1800);
+    if(this.props.reduceMotion){
+      const a=el.animate([{opacity:1},{opacity:0}],{duration:700,easing:'ease-in-out',fill:'forwards'});
+      a.finished.then(()=>{el.style.visibility='hidden';a.cancel();restore();});
+      return;
+    }
+    const host=el.parentElement, layer=document.createElement('div');
+    layer.style.cssText='position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden';
+    host.appendChild(layer);
+    const shards=this.fracture({x,y},W,H,this.props.spokes??13), anims=[], NS='http://www.w3.org/2000/svg';
+    shards.forEach(s=>{
+      const d=document.createElement('div');
+      d.style.cssText=`position:absolute;left:${s.box.left}px;top:${s.box.top}px;width:${s.box.width}px;height:${s.box.height}px;overflow:hidden;clip-path:polygon(${s.points.map(p=>`${p.x}px ${p.y}px`).join(',')});transform-origin:${s.origin.x}px ${s.origin.y}px;will-change:transform,opacity`;
+      const c=el.cloneNode(true);
+      c.removeAttribute('data-landing');
+      Object.assign(c.style,{inset:'auto',left:-s.box.left+'px',top:-s.box.top+'px',width:W+'px',height:H+'px',visibility:'visible'});
+      d.appendChild(c);
+      const svg=document.createElementNS(NS,'svg');
+      svg.setAttribute('width',s.box.width); svg.setAttribute('height',s.box.height);
+      svg.style.cssText='position:absolute;inset:0;overflow:visible;opacity:0';
+      const pg=document.createElementNS(NS,'polygon');
+      pg.setAttribute('points',s.points.map(p=>`${p.x},${p.y}`).join(' '));
+      pg.setAttribute('style','fill:rgba(255,255,255,.03);stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-linejoin:bevel');
+      svg.appendChild(pg); d.appendChild(svg); layer.appendChild(d);
+      anims.push(svg.animate([{opacity:0},{opacity:1}],{duration:120,delay:s.near*280*1.6,fill:'forwards'}));
+      const push=rnd(50,200), fx=s.away.x*push, fy=s.away.y*push+H*rnd(.75,1.15);
+      const spin=rnd(25,140)*(Math.random()<.5?-1:1), tx=rnd(-70,70), ty=rnd(-70,70);
+      const pose=(px,py,z,rx,ry)=>`perspective(900px) translate3d(${px}px,${py}px,0) rotateZ(${z}deg) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      anims.push(d.animate([
+        {transform:pose(0,0,0,0,0),opacity:1},
+        {transform:pose(s.away.x*8,s.away.y*8,spin*.04,0,0),opacity:1,offset:.08},
+        {transform:pose(fx*.5,fy*.3,spin*.45,tx*.45,ty*.45),opacity:.85,offset:.55},
+        {transform:pose(fx,fy,spin,tx,ty),opacity:0}
+      ],{duration:rnd(1050,1500),delay:280+s.near*260+rnd(0,90),easing:'cubic-bezier(0.45,0,0.85,0.4)',fill:'forwards'}));
+    });
+    const f=document.createElement('div');
+    f.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:220px;height:220px;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(242,238,230,.25) 30%,transparent 65%)`;
+    layer.appendChild(f);
+    anims.push(f.animate([{opacity:.9,transform:'translate(-50%,-50%) scale(.2)'},{opacity:0,transform:'translate(-50%,-50%) scale(1.6)'}],{duration:450,easing:'ease-out',fill:'forwards'}));
+    el.style.visibility='hidden';
+    Promise.all(anims.map(a=>a.finished)).then(()=>{layer.remove();restore();}).catch(()=>{});
+  }
+
+  status(){
+    const mode=this.props.clock??'open';
+    const d=new Date(this.state.now);
+    if(mode==='open') d.setHours(23,14,0);
+    if(mode==='closed') d.setHours(14,30,0);
+    const mins=d.getHours()*60+d.getMinutes();
+    const open=mins>=1140||mins<240;
+    const since=(mins-1140+1440)%1440;
+    const fmt=n=>`${Math.floor(n/60)} h ${n%60} m`;
+    const h12=((d.getHours()+11)%12)+1, time=`${h12}:${pad(d.getMinutes())} ${d.getHours()<12?'am':'pm'}`;
+    return {
+      open, time,
+      short: open?`Open now · ${time}`:'Closed · returns at 7 pm',
+      line: open?'The tents are open.':'The tents are dark.',
+      sub: open?`Dawn arrives in ${fmt(540-since)}. ${since>=480?'The Dawn Closing Cup is pouring now.':'The final hour belongs to the Dawn Closing Cup.'}`:`Nightfall comes in ${fmt((1140-mins+1440)%1440)}. Follow the lanterns once the sun is down.`,
+      pct: (open?Math.min(100,since/540*100):0).toFixed(2)+'%',
+      dot: open?'#F2EEE6':'#6E6A66',
+      glow: open?'0 0 10px rgba(242,238,230,.8)':'none'
+    };
+  }
+
+  nav(key,n){
+    const idx=this.g(key,0);
+    return { idx, prev:()=>this.set(key,Math.max(0,idx-1)), next:()=>this.set(key,Math.min(n-1,idx+1)), pOp:idx===0?.18:1, nOp:idx===n-1?.18:1, count:`${pad(idx+1)} / ${pad(n)}`, total:pad(n) };
+  }
+
+  renderVals(){
+    const move=(key,v)=>e=>{const r=e.currentTarget.getBoundingClientRect();this.set(key+v.k,[((e.clientX-r.left)/r.width*100).toFixed(1),((e.clientY-r.top)/r.height*100).toFixed(1)]);};
+    const L1=VPS.map(v=>{const c=this.g('c'+v.k,[50,44]);return {...v,move:move('c',v),cx:c[0]+'%',cy:c[1]+'%'};});
+    const L3=VPS.map(v=>{const c=this.g('f'+v.k,[-40,-40]);return {...v,move:move('f',v),cx:c[0]+'%',cy:c[1]+'%'};});
+    const pks=[.78,.94,1.12,.94,.78];
+    const cats=MENU.map((c,i)=>({...c,count:`${c.items.length} items`,pk:pks[i]}));
+    const ticks=Array.from({length:12},(_,i)=>({rot:`rotate(${i*30}deg)`,len:i%3===0?'16px':'8px'}));
+    const C3=VPS.map(v=>{
+      const sel=this.g('k'+v.k,0);
+      return {...v,hand:`translate(-50%,-100%) rotate(${sel*72}deg)`,cur:MENU[sel],
+        labels:MENU.map((c,i)=>{const a=(-90+i*72)*Math.PI/180;return {...c,left:(50+33*Math.cos(a)).toFixed(2)+'%',top:(50+33*Math.sin(a)).toFixed(2)+'%',color:i===sel?'#F2EEE6':'#8A8178',on:()=>this.set('k'+v.k,i)};})};
+    });
+    const G1=VPS.map(v=>{
+      const items=MENU[0].items, n=items.length, nv=this.nav('g1'+v.k,n), pwN=v.phone?86:v.desk?70:80;
+      return {...v,...nv,pw:pwN+'%',tx:`translateX(${(100-pwN)/2-nv.idx*pwN}%)`,
+        items:items.map((it,i)=>({...it,num:pad(i+1),op:i<nv.idx?.18:1,cur:i===nv.idx?'default':'pointer',go:()=>this.set('g1'+v.k,i),slot:`g1-${v.k}-${it.id}`,image:it.image||'',ph:`Photograph · ${it.name}`,priceTxt:it.price||'',dw:i===nv.idx?'22px':'6px',dc:i===nv.idx?'#B08D57':'rgba(185,180,172,.35)'}))};
+    });
+    const G2=VPS.map(v=>{
+      const items=MENU[2].items, n=items.length, nv=this.nav('g2'+v.k,n);
+      const tw=Math.min(v.w*(v.phone?.84:.74),760), gap=36;
+      return {...v,...nv,tw:tw+'px',tx:`translateX(${(v.w-tw)/2-nv.idx*(tw+gap)}px)`,
+        sbl:v.phone?'none':'2px dashed rgba(11,11,15,.28)',sbt:v.phone?'2px dashed rgba(11,11,15,.28)':'none',
+        hint:v.phone?'Swipe through the tickets':'Choose a ticket, or use the arrows',
+        items:items.map((it,i)=>({...it,num:pad(i+1),no:pad(13+i).padStart(4,'0'),rot:i===nv.idx?'0deg':(i%2?'2.2deg':'-2.6deg'),op:i<nv.idx?.22:i===nv.idx?1:.6,cur:i===nv.idx?'default':'pointer',go:()=>this.set('g2'+v.k,i),slot:`g2-${v.k}-${it.id}`,ph:`Photograph · ${it.name}`}))};
+    });
+    const G3=VPS.map(v=>{
+      const items=MENU[4].items, n=items.length, nv=this.nav('g3'+v.k,n);
+      const its=items.map((it,i)=>({...it,num:pad(i+1),show:i===nv.idx?1:0,sc:i===nv.idx?1.06:1,pe:i===nv.idx?'auto':'none',col:i===nv.idx?'#F2EEE6':'#B9B4AC',op:i<nv.idx?.4:1,go:()=>this.set('g3'+v.k,i),slot:`g3-${v.k}-${it.id}`,ph:`Full-bleed photograph · ${it.name}`}));
+      return {...v,...nv,items:its,cur:its[nv.idx]};
+    });
+    const F=VPS.map(v=>({...v,hpx:'auto'}));
+    return { L1, L2:VPS, L3, C1:VPS, C2:VPS, C3, G1, G2, G3, F, cats, ticks, status:this.status() };
+  }
+}
+</script>
+</body>
+</html>
