@@ -15,7 +15,7 @@ const easeIn = (t) => t * t * t
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const easeBack = (t) => 1 + 1.9 * Math.pow(t - 1, 3) + 0.9 * Math.pow(t - 1, 2)
 
-// A circus curtain that drops over the screen when you open a tent.
+// A torn, filthy circus curtain that drops over the screen when you open a tent.
 // It hangs with the tent's name on a plaque until you stir it and click
 // (or press Enter), then parts to show the gallery.
 //   onCovered: the screen is hidden; swap to the gallery now
@@ -92,7 +92,7 @@ export default function Curtain({ category, onCovered, onOpen, onDone }) {
     gl.viewport(0, 0, cv.width, cv.height)
     gl.uniform2f(U.uRes, W, H)
 
-    // Ripples: where the silk was stirred, and when
+    // Ripples: where the cloth was stirred, and when
     const D = new Float32Array(MAX_RIPPLES * 4)
     const DV = new Float32Array(MAX_RIPPLES)
     let next = 0
@@ -102,7 +102,7 @@ export default function Curtain({ category, onCovered, onOpen, onDone }) {
       DV[next] = push
       next = (next + 1) % MAX_RIPPLES
     }
-    // How far the silk is being pushed sideways at a point (moves the plaque with it)
+    // How far the cloth is being pushed sideways at a point (moves the plaque with it)
     const pushAt = (x, y) => {
       let total = 0
       for (let i = 0; i < MAX_RIPPLES; i++) {
@@ -198,7 +198,8 @@ export default function Curtain({ category, onCovered, onOpen, onDone }) {
       gl.clear(gl.COLOR_BUFFER_BIT)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
 
-      // The plaque fades in as the curtain settles, sways with the silk,
+      // The plaque fades in as the curtain settles, hangs a little crooked
+      // and sways with the cloth,
       // and swells away as it opens.
       const shown =
         phase === 'drop' ? clamp01((t - DROP_TIME * 0.75) / (DROP_TIME * 0.45)) : phase === 'hang' ? 1 : 1 - clamp01(po * 3.5)
@@ -207,6 +208,7 @@ export default function Curtain({ category, onCovered, onOpen, onDone }) {
       plaque.style.transform =
         `translate(-50%, -50%) translateX(${sway.toFixed(1)}px) ` +
         `translateY(${((1 - shown) * -14 + Math.sin(time * 0.8) * 2).toFixed(1)}px) ` +
+        `rotate(${(-1.1 + Math.sin(time * 0.55) * 0.35 + sway * 0.05).toFixed(2)}deg) ` +
         `scale(${(zoom * (1 + po * 0.15)).toFixed(3)})`
       hint.style.opacity = String(0.55 + 0.45 * Math.sin(time * 1.5))
       cv.style.filter = phase === 'open' ? `blur(${(easeIn(po) * 7).toFixed(2)}px)` : 'none'
