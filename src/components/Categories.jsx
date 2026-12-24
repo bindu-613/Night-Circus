@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import SpiderLily from './SpiderLily.jsx'
 import useFocusOnMount from '../hooks/useFocusOnMount.js'
+import '../curtain/curtain.js' // sets window.NightCurtains
 import './Categories.css'
 
 // Peak heights, so the middle tent stands tallest (only when all five share one row)
@@ -11,6 +12,15 @@ const PEAKS = [0.78, 0.94, 1.12, 0.94, 0.78]
 export default function Categories({ categories, onChoose, returnFocusId }) {
   const headingRef = useFocusOnMount()
   const buttonRefs = useRef({})
+  const curtainsRef = useRef(null)
+
+  // Torn curtains and failing fairy lights, hung behind the tents.
+  // middle: how far (px) they hang above the heading; the top padding in
+  // Categories.css keeps the heading below them.
+  useEffect(() => {
+    const curtains = window.NightCurtains.mount(curtainsRef.current, { middle: 95 })
+    return () => curtains.destroy()
+  }, [])
 
   useEffect(() => {
     if (returnFocusId) buttonRefs.current[returnFocusId]?.focus()
@@ -18,6 +28,7 @@ export default function Categories({ categories, onChoose, returnFocusId }) {
 
   return (
     <main className="categories">
+      <div ref={curtainsRef} className="categories__curtains" aria-hidden="true" />
       <header className="categories__header">
         <p className="nc-label categories__eyebrow">The Menu</p>
         <h1 ref={headingRef} tabIndex={-1} className="categories__title">

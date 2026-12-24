@@ -1,7 +1,19 @@
 .categories {
+  position: relative;
+  isolation: isolate;
   min-height: 100%;
-  padding: clamp(2.5rem, 7vh, 5rem) clamp(1.25rem, 4vw, 4rem) clamp(3.5rem, 9vh, 6rem);
+  padding: clamp(7.5rem, 16vh, 9.5rem) clamp(1.25rem, 4vw, 4rem) clamp(3.5rem, 9vh, 6rem);
   background: var(--nc-midnight-ink);
+}
+
+/* The hanging curtains: one screen tall, behind everything else */
+.categories__curtains {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: min(100%, 100svh);
+  overflow: hidden;
+  pointer-events: none;
 }
 
 /* Header */
