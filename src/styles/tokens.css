@@ -16,6 +16,19 @@
   --nc-grave-moss:      #3B4A32;
   --nc-candle-smoke:    #8A8178;
 
+  /* Old circus cloth (matches src/curtain/shader.js) */
+  --nc-cloth-cream: #A3906E;
+  --nc-cloth-black: #161314;
+  --nc-cloth-red:   #5C090C;
+  --nc-cloth-ridge: #C9AE7E; /* light catching a fold; always see-through */
+  --nc-cloth-patch: #54442F;
+  --nc-soot:        #0F0905;
+  --nc-damp:        #5A3E16;
+  --nc-tarnish:     #6E5835;
+  --nc-doorway:     #070506;
+  --nc-ember:       #3D0712;
+  --nc-old-paper:   #EADFCB;
+
   /* Roles */
   --nc-bg:         var(--nc-midnight-ink);
   --nc-surface:    var(--nc-tent-canvas);

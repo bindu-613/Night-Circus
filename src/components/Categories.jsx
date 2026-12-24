@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import SpiderLily from './SpiderLily.jsx'
+import Tent from './Tent.jsx'
 import useFocusOnMount from '../hooks/useFocusOnMount.js'
 import '../curtain/curtain.js' // sets window.NightCurtains
 import './Categories.css'
@@ -7,7 +8,7 @@ import './Categories.css'
 // Peak heights, so the middle tent stands tallest (only when all five share one row)
 const PEAKS = [0.78, 0.94, 1.12, 0.94, 0.78]
 
-// The five menu categories, presented as striped tents to choose between.
+// The five menu categories, presented as old striped tents to choose between.
 // returnFocusId: the category just left, so focus goes back to its button.
 export default function Categories({ categories, onChoose, returnFocusId }) {
   const headingRef = useFocusOnMount()
@@ -44,17 +45,14 @@ export default function Categories({ categories, onChoose, returnFocusId }) {
 
       <ul className="tents">
         {categories.map((category, i) => (
-          <li key={category.id}>
+          <li key={category.id} style={{ '--peak-wide': PEAKS[i % PEAKS.length] }}>
             <button
               type="button"
               className="tent"
-              style={{ '--peak-wide': PEAKS[i % PEAKS.length] }}
               ref={(el) => (buttonRefs.current[category.id] = el)}
               onClick={() => onChoose(category.id)}
             >
-              <span className="tent__roof" aria-hidden="true" />
-              <span className="tent__bunting" aria-hidden="true" />
-              <span className="tent__body">
+              <Tent index={i}>
                 <span className="tent__numeral" aria-hidden="true">
                   {category.numeral}
                 </span>
@@ -63,7 +61,7 @@ export default function Categories({ categories, onChoose, returnFocusId }) {
                 <span className="nc-label tent__enter" aria-hidden="true">
                   Enter →
                 </span>
-              </span>
+              </Tent>
             </button>
           </li>
         ))}

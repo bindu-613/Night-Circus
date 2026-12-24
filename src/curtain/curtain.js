@@ -130,9 +130,10 @@
       function dropAt(x) {                              // short in the middle, long at the edges
         var d = Math.abs(x - half) - clear / 2, side = Math.max(1, half - clear / 2);
         var k = clamp(d / side, 0, 1);
-        var m = o.middle * (small ? 0.72 : 1);
-        return m + Math.pow(k, 0.8) * Math.max(0, H * (small ? 0.62 : 0.82) - m);
+        var m = o.middle;
+        return m + Math.pow(k, 0.8) * Math.max(0, H * 0.82 - m);
       }
+      if (small) { layoutSmall(half); return; }
       var x, w, l, kinds = ['stripe', 'coal', 'stripe', 'gauze', 'stripe', 'velvet', 'coal'], i = 0;
       for (x = -40; x < W + 40;) {
         w = 95 + R() * 90;
@@ -141,7 +142,7 @@
         x += w * 0.92;
       }
       for (x = -30; x < W + 20; i++) {
-        w = (small ? 54 : 78) + R() * (small ? 50 : 92);
+        w = 78 + R() * 92;
         l = dropAt(x + w / 2) * (0.55 + R() * 0.5) * o.drop;
         front.push(curtain(x + w / 2, w, l, 1, kinds[i % kinds.length]));
         x += w * (0.8 + R() * 0.75);
@@ -151,25 +152,59 @@
         var off = Math.abs(x - half) - clear / 2, open = off < 0;
         var far = R() < (open ? 0.42 : 0.6);
         l = (far ? H * (0.55 + R() * 0.42) : dropAt(x) * (0.8 + R() * 0.45)) * o.drop;
-        w = 9 + R() * (small ? 12 : 20);
+        w = 9 + R() * 20;
         var behind = open && l > o.middle * 1.1;
         (behind || R() < 0.45 ? back : front).push(curtain(x, w, l, behind ? 0 : 1, R() < 0.2 ? 'gauze' : 'rag', behind ? 0.3 : 0.75));
-        x += (small ? 26 : 34) + R() * (small ? 44 : 78) / Math.max(0.1, o.rags);
+        x += 34 + R() * 78 / Math.max(0.1, o.rags);
       }
       if (!o.rags) back = back.filter(function (c) { return c.kind !== 'rag'; });
       // Light strings: slack, uneven, and lower towards the edges.
-      var rows = small ? 2 : 3;
+      var rows = 3;
       for (var r = 0; r < rows; r++) {
         x = -30 - R() * 80;
         var y = 6 + R() * 26;
         while (x < W + 30) {
-          var span = (small ? 130 : 210) + R() * 230, nx = x + span, mid = x + span / 2;
+          var span = 210 + R() * 230, nx = x + span, mid = x + span / 2;
           var ny = 4 + R() * 60;
           var sag = Math.min(24 + R() * 0.55 * dropAt(mid) * (0.5 + r * 0.32), dropAt(mid) * 0.62);
           addString(x, y, nx, ny, sag, r);
           x = nx; y = ny;
         }
       }
+    }
+
+    /* Phones: a few big, bright curtains instead of many thin ones. */
+    function layoutSmall(half) {
+      var m = o.middle * 1.2 * o.drop, x, w, i, c;
+      function add(list, x, w, len, layer, kind, tone, set) {
+        c = curtain(x, w, len, layer, kind, tone);
+        list.push(Object.assign(c, set || {}));
+      }
+      for (x = -20; x < W + 40; x += w * 0.8) {          // dark cloth behind, so there are no gaps
+        w = 100 + R() * 50;
+        add(back, x + w / 2, w * 1.1, m * (0.8 + R() * 0.35), 0, 'coal', 0.6);
+      }
+      var gap = 58 / Math.max(0.1, o.rags);
+      if (o.rags) for (x = 34 + R() * 20; x < W - 20; x += gap + R() * 46) {
+        var mid = Math.abs(x - half) < W * 0.36, far = R() < 0.6;
+        add(back, x, 15 + R() * 13, (far ? H * (0.6 + R() * 0.3) : m * (1.1 + R() * 0.4)) * o.drop, 0, 'rag', mid && far ? 0.42 : 0.95);
+      }
+      // Heavy drapes down both sides, running off the edge of the screen.
+      var side = clamp(W * 0.34, 120, 190);
+      add(front, side * 0.13, side, H * 0.86 * o.drop, 1, 'stripe', 1.3, { slip: 0, lean: -8, tie: 0.52, tieShift: -side * 0.16 });
+      add(front, W + side * 0.05, side, H * 0.78 * o.drop, 1, 'velvet', 1.45, { slip: 0, lean: 8, tie: 0 });
+      // Ragged swags across the top.
+      var kinds = ['stripe', 'velvet', 'stripe', 'coal'], start = side * 0.42, n = Math.max(3, Math.round((W - side) / 105));
+      for (i = 0; i < n; i++) {
+        w = (W - side * 0.8) / n;
+        add(front, start + w * (i + 0.5), w * (1.2 + R() * 0.3), m * (0.72 + R() * 0.38), 1, kinds[(i + 1) % 4], 1.3);
+      }
+      var y = 34;
+      for (i = 0; i < 3; i++) {                          // three deep swoops of light
+        var a = i === 1 ? -10 : -30, b = i === 1 ? W * 0.62 : i ? W * 0.55 : W + 30, a2 = i === 2 ? W * 0.5 : a;
+        addString(a2, y + R() * 30, i === 2 ? W + 20 : b, 26 + R() * 50, m * (0.38 + i * 0.12), 1);
+      }
+      strings.forEach(function (s) { s.bulbs.forEach(function (b) { b.size *= 1.45; b.big = 1.5; b.base = Math.max(b.base, 0.75); }); });
     }
 
     function addString(x0, y0, x1, y1, sag, r) {
@@ -365,7 +400,8 @@
         ctx.drawImage(wash, x - 85, y - 70, 170, 170);
         ctx.globalCompositeOperation = 'lighter';
         ctx.globalAlpha = clamp(0.62 * v * o.glow, 0, 1);
-        ctx.drawImage(sprite, x - 17, y - 17, 34, 34);
+        var hr = 17 * (b.big || 1);
+        ctx.drawImage(sprite, x - hr, y - hr, hr * 2, hr * 2);
         ctx.globalAlpha = clamp(v * 1.15, 0, 1);
         ctx.fillStyle = rgba(o.core, 1, 1); ctx.beginPath(); ctx.arc(x, y, b.size, 0, TAU); ctx.fill();
         ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import SpiderLily from './SpiderLily.jsx'
-import { CURTAIN_FRAGMENT_SHADER, CURTAIN_VERTEX_SHADER } from '../curtain/shader.js'
+import { CURTAIN_PASSES, CURTAIN_VERTEX_SHADER } from '../curtain/shader.js'
+import { createPieces } from '../curtain/pieces.js'
 import './Curtain.css'
 
 // Timing, in milliseconds
@@ -64,42 +65,54 @@ export default function Curtain({ category, onCovered, onOpen, onDone }) {
       }
       return shader
     }
+    // One small program per kind of piece
     const vs = compile(gl.VERTEX_SHADER, CURTAIN_VERTEX_SHADER)
-    const fs = compile(gl.FRAGMENT_SHADER, CURTAIN_FRAGMENT_SHADER)
-    const program = gl.createProgram()
-    if (vs && fs) {
-      gl.attachShader(program, vs)
-      gl.attachShader(program, fs)
-      gl.linkProgram(program)
-    }
-    if (!vs || !fs || !gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    const passes = CURTAIN_PASSES.map(({ shader, pieces: which }) => {
+      const fs = compile(gl.FRAGMENT_SHADER, shader)
+      const program = gl.createProgram()
+      if (vs && fs) {
+        gl.attachShader(program, vs)
+        gl.attachShader(program, fs)
+        gl.bindAttribLocation(program, 0, 'a')
+        gl.linkProgram(program)
+      }
+      return { program, which, U: {} }
+    })
+    if (!passes.every(({ program }) => gl.getProgramParameter(program, gl.LINK_STATUS))) {
       bail()
       return () => cv.remove()
     }
-    gl.useProgram(program)
 
     // One rectangle covering the canvas
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
-    const loc = gl.getAttribLocation(program, 'a')
-    gl.enableVertexAttribArray(loc)
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+    gl.enableVertexAttribArray(0)
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
+    gl.enable(gl.BLEND)
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
 
-    const U = {}
-    for (const name of ['uRes', 'uT', 'uDrop', 'uSettle', 'uOpen', 'uOpenE', 'uOpenIn', 'uZoom', 'uSway', 'uLift', 'uGlow', 'uD', 'uDv']) {
-      U[name] = gl.getUniformLocation(program, name)
+    for (const { program, U } of passes) {
+      for (const name of ['uRes', 'uT', 'uDrop', 'uSettle', 'uOpen', 'uOpenE', 'uOpenIn', 'uZoom', 'uSway', 'uLift', 'uGlow', 'uD', 'uDv', 'uDp', 'uP', 'uPiece']) {
+        U[name] = gl.getUniformLocation(program, name)
+      }
     }
     gl.viewport(0, 0, cv.width, cv.height)
-    gl.uniform2f(U.uRes, W, H)
 
-    // Ripples: where the cloth was stirred, and when
+    // The swags, drapes and torn lengths, each swinging on its own
+    const pieces = createPieces(W, H)
+
+    // Ripples: where the cloth was stirred, when, and which piece
     const D = new Float32Array(MAX_RIPPLES * 4)
     const DV = new Float32Array(MAX_RIPPLES)
+    const DP = new Float32Array(MAX_RIPPLES)
     let next = 0
     let time = 0
     const addRipple = (x, y, strength, push) => {
       D.set([x, y, strength, time], next * 4)
+      const piece = pieces.at(x, y)
       DV[next] = push
+      DP[next] = piece
+      pieces.push(piece, push * strength * 3.2)
       next = (next + 1) % MAX_RIPPLES
     }
     // How far the cloth is being pushed sideways at a point (moves the plaque with it)
@@ -171,6 +184,7 @@ export default function Curtain({ category, onCovered, onOpen, onDone }) {
     const frame = (ts) => {
       if (start === null) start = ts
       const t = ts - start
+      const dt = t / 1000 - time
       time = t / 1000
       if (phase === 'drop' && t >= DROP_TIME) phase = 'hang'
       if (!covered && t >= DROP_TIME * 0.8) {
@@ -182,21 +196,32 @@ export default function Curtain({ category, onCovered, onOpen, onDone }) {
       let lift = -valance * 1.6 * (1 - easeOut(clamp01(t / 1200)))
       if (phase === 'open') lift -= valance * 2.4 * easeIn(po)
 
-      gl.uniform1f(U.uT, time)
-      gl.uniform1f(U.uDrop, easeBack(clamp01(t / DROP_TIME)))
-      gl.uniform1f(U.uSettle, 1 - clamp01(t / 2200))
-      gl.uniform1f(U.uOpen, po)
-      gl.uniform1f(U.uOpenE, easeInOut(po))
-      gl.uniform1f(U.uOpenIn, easeIn(po))
-      gl.uniform1f(U.uZoom, zoom)
-      gl.uniform1f(U.uSway, 3 + 22 * (1 - clamp01(t / DROP_TIME)) + 34 * Math.sin(Math.PI * Math.min(1, po * 1.2)))
-      gl.uniform1f(U.uLift, lift)
-      gl.uniform1f(U.uGlow, 0.95 * Math.sin(Math.PI * Math.min(1, po * 1.4)))
-      gl.uniform4fv(U.uD, D)
-      gl.uniform1fv(U.uDv, DV)
+      pieces.update(t, dt, po)
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+      for (const { program, which, U } of passes) {
+        gl.useProgram(program)
+        gl.uniform2f(U.uRes, W, H)
+        gl.uniform1f(U.uT, time)
+        gl.uniform3fv(U.uP, pieces.out)
+        // The two halves fall a moment apart
+        gl.uniform2f(U.uDrop, easeBack(clamp01(t / DROP_TIME)), easeBack(clamp01((t - 130) / DROP_TIME)))
+        gl.uniform1f(U.uSettle, 1 - clamp01(t / 2200))
+        gl.uniform1f(U.uOpen, po)
+        gl.uniform1f(U.uOpenE, easeInOut(po))
+        gl.uniform1f(U.uOpenIn, easeIn(po))
+        gl.uniform1f(U.uZoom, zoom)
+        gl.uniform1f(U.uSway, 3 + 22 * (1 - clamp01(t / DROP_TIME)) + 34 * Math.sin(Math.PI * Math.min(1, po * 1.2)))
+        gl.uniform1f(U.uLift, lift)
+        gl.uniform1f(U.uGlow, 0.95 * Math.sin(Math.PI * Math.min(1, po * 1.4)))
+        gl.uniform4fv(U.uD, D)
+        gl.uniform1fv(U.uDv, DV)
+        gl.uniform1fv(U.uDp, DP)
+        for (const piece of which) {
+          gl.uniform1f(U.uPiece, piece)
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+        }
+      }
 
       // The plaque fades in as the curtain settles, hangs a little crooked
       // and sways with the cloth,

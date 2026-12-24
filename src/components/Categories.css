@@ -57,155 +57,73 @@
   color: var(--nc-ash-silver);
 }
 
-/* The tents stand side by side, bottoms level. Each tent takes three rows
-   of the grid (roof, bunting, body) through subgrid, so every body in a row
-   of tents shares one height even when a name wraps onto two lines. */
+/* Phones: the lights hang lower, so the heading starts below them */
+@media (max-width: 719px) {
+  .categories {
+    padding-top: 11rem;
+  }
+  .categories__header {
+    margin-bottom: 1.5rem;
+  }
+  /* narrow enough to sit between the side drapes */
+  .categories__title {
+    font-size: clamp(1.75rem, 8.4vw, 3.25rem);
+  }
+}
+
+/* The tents stand side by side, bottoms level. Each li is the container that
+   its tent (Tent.css) measures itself against. */
 .tents {
+  --gap: clamp(16px, 1.8vw, 28px);
+  --per-row: 5;
   list-style: none;
-  max-width: 1360px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  gap: clamp(16px, 1.6vw, 24px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 40px var(--gap);
 }
 
-.tents > li,
-.tent {
-  display: grid;
-  grid-row: span 3;
-  grid-template-rows: subgrid;
-  row-gap: 0;
+.tents > li {
+  --peak: var(--peak-wide);
+  container-type: inline-size;
+  width: calc((100% - (var(--per-row) - 1) * var(--gap)) / var(--per-row));
 }
 
-/* Wrapped onto several rows, every tent wears the same roof */
-.tent {
-  --peak: 0.94;
-}
-
-/* All five in one row: the peaks rise towards the middle tent */
-@media (min-width: 1100px) {
+/* Wrapped onto several rows, every tent stands equally tall */
+@media (max-width: 1179px) {
   .tents {
-    grid-template-columns: repeat(5, 1fr);
+    --per-row: 3;
   }
-  .tent {
-    --peak: var(--peak-wide);
+  .tents > li {
+    --peak: 0.94;
+  }
+}
+
+/* Phones: one large tent at a time */
+@media (max-width: 619px) {
+  .tents {
+    --per-row: 1;
+    max-width: 380px;
   }
 }
 
 .tent {
+  display: block;
   width: 100%;
   padding: 0;
   font: inherit;
   text-align: center;
-  color: var(--nc-moonlit-ivory);
+  color: var(--nc-old-paper);
   background: none;
   border: none;
   cursor: pointer;
-  transition: transform 0.3s ease;
-}
-
-/* Striped canvas roof */
-.tent__roof {
-  display: block;
-  align-self: end;
-  height: calc(var(--peak) * clamp(54px, 9vw, 116px));
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  background: repeating-linear-gradient(
-    90deg,
-    rgb(242 238 230 / 0.86) 0 11px,
-    var(--nc-tent-canvas) 11px 22px
-  );
-}
-
-/* A row of brass beads along the eave */
-.tent__bunting {
-  display: block;
-  height: 12px;
-  background: radial-gradient(circle at 50% 0, var(--nc-clockwork-brass) 0 4px, transparent 5px)
-    0 0 / 22px 12px repeat-x;
-}
-
-.tent__body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  min-height: clamp(120px, 30vh, 340px);
-  padding: clamp(24px, 4vh, 44px) 16px 24px;
-  border: 1px solid rgb(176 141 87 / 0.35);
-  transition: border-color 0.3s ease;
-  border-top: none;
-  background:
-    linear-gradient(to bottom, rgb(11 11 15 / 0.35), var(--nc-midnight-ink) 85%),
-    repeating-linear-gradient(90deg, rgb(242 238 230 / 0.1) 0 11px, var(--nc-midnight-ink) 11px 22px);
-}
-
-.tent__numeral {
-  font-family: var(--nc-font-label);
-  font-size: 15px;
-  letter-spacing: 0.15em;
-  color: var(--nc-clockwork-brass);
-}
-
-.tent__name {
-  font-family: var(--nc-font-display);
-  font-style: italic;
-  font-size: clamp(26px, 2.4vw, 34px);
-  line-height: 1.05;
-  text-wrap: balance;
-}
-
-.tent__subtitle {
-  font-size: 11px;
-  letter-spacing: 0.28em;
-  color: var(--nc-ash-silver);
-}
-
-.tent__enter {
-  margin-top: 8px;
-  font-size: 11px;
-  letter-spacing: 0.3em;
-  color: var(--nc-candle-smoke);
-  transition: color 0.3s ease;
-}
-
-/* Hover and keyboard focus: the tent lifts a little, its frame brightens */
-.tent:hover,
-.tent:focus-visible {
-  transform: translateY(-4px);
-}
-
-.tent:hover .tent__body,
-.tent:focus-visible .tent__body {
-  border-color: rgb(176 141 87 / 0.7);
-}
-
-/* Phones: the tents stack, so each one stays short */
-@media (max-width: 600px) {
-  .tent__body {
-    min-height: 200px;
-    padding: 24px 16px;
-  }
-}
-
-.tent:hover .tent__enter,
-.tent:focus-visible .tent__enter {
-  color: var(--nc-moonlit-ivory);
 }
 
 .tent:focus-visible {
-  outline: 1px solid var(--nc-clockwork-brass);
-  outline-offset: 6px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tent {
-    transition: none;
-  }
-  .tent:hover,
-  .tent:focus-visible {
-    transform: none;
-  }
+  outline: 2px solid var(--nc-clockwork-brass);
+  outline-offset: 8px;
 }
