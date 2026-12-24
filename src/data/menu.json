@@ -18,21 +18,21 @@
           "name": "Clockwork Cortado",
           "description": "A cortado with brown butter and a pinch of sea salt, served with a brass spoon.",
           "price": null,
-          "image": null
+          "image": "/images/menu/ClockWork-Cortado.png"
         },
         {
           "id": "bonfire-latte",
           "name": "Bonfire Latte",
           "description": "A smoked-caramel latte with a dusting of charred cinnamon.",
           "price": null,
-          "image": null
+          "image": "/images/menu/Bonfire-Latte.png"
         },
         {
           "id": "witching-hour-chai",
           "name": "Witching Hour Chai",
           "description": "A black-tea chai with clove and star anise, plus a quiet swirl of blackcurrant.",
           "price": null,
-          "image": null
+          "image": "/images/menu/Witching-Hour-Chai.png"
         }
       ]
     },
@@ -47,28 +47,28 @@
           "name": "Frostbound Cold Brew",
           "description": "Cold brew poured over clear ice with silvery vanilla cream.",
           "price": null,
-          "image": null
+          "image": "/images/menu/Frostbound-Cold-Brew.png"
         },
         {
           "id": "starlight-tonic",
           "name": "Starlight Tonic",
           "description": "Espresso over tonic water with a twist of white grapefruit.",
           "price": null,
-          "image": null
+          "image": "/images/menu/Starlight-Tonic.png"
         },
         {
           "id": "spider-lily-soda",
           "name": "Spider Lily Soda",
           "description": "A hibiscus and pomegranate soda, the menu's only red drink.",
           "price": null,
-          "image": null
+          "image": "/images/menu/Spider-Lily-Soda.png"
         },
         {
           "id": "ghost-of-a-milkshake",
           "name": "Ghost of a Milkshake",
           "description": "A pale vanilla-bean shake with a ring of meringue around the rim.",
           "price": null,
-          "image": null
+          "image": "/images/menu/Ghost-of-a-Milkshake.png"
         }
       ]
     },
@@ -83,28 +83,28 @@
           "name": "Striped Tent Shortbread",
           "description": "Black cocoa and butter shortbread in alternating stripes.",
           "price": null,
-          "image": null
+          "image": "/images/menu/Striped-Tent-Shortbread.png"
         },
         {
           "id": "candle-wax-madeleines",
           "name": "Candle Wax Madeleines",
           "description": "Honey-and-browned-butter madeleines, still warm.",
           "price": null,
-          "image": null
+          "image": "/images/menu/Candle-Wax-Madeleines.png"
         },
         {
           "id": "the-wishing-tree-tart",
           "name": "The Wishing Tree Tart",
           "description": "A spiced apple tart topped with a brûléed crust.",
           "price": null,
-          "image": null
+          "image": "/images/menu/The-Wishing-Tree-Tart.png"
         },
         {
           "id": "dried-blood-velvet-cake",
           "name": "Dried Blood Velvet Cake",
           "description": "A dark cherry and black cocoa cake with bone-white frosting.",
           "price": null,
-          "image": null
+          "image": "/images/menu/Dried-Blood-Velvet-Cake.png"
         }
       ]
     },
@@ -119,28 +119,28 @@
           "name": "The Fortune Teller's Toast",
           "description": "Sourdough with whipped feta, fig and black pepper honey.",
           "price": null,
-          "image": null
+          "image": "/images/menu/The-Fortune-Teller's-Toast.png"
         },
         {
           "id": "grave-moss-sandwich",
           "name": "Grave Moss Sandwich",
           "description": "Pesto, roasted courgette and mozzarella on charcoal bread.",
           "price": null,
-          "image": null
+          "image": "/images/menu/Grave-Moss-Sandwich.png"
         },
         {
           "id": "lamplighters-pie",
           "name": "Lamplighter's Pie",
           "description": "A mushroom and thyme pot pie with a gilded crust.",
           "price": null,
-          "image": null
+          "image": "/images/menu/Lamplighter's-Pie.png"
         },
         {
           "id": "the-contortionist",
           "name": "The Contortionist",
           "description": "A cheese-and-onion twisted pretzel with dark mustard.",
           "price": null,
-          "image": null
+          "image": "/images/menu/The-Contortionist.png"
         }
       ]
     },
@@ -155,7 +155,7 @@
           "name": "Admit One",
           "description": "A tasting flight of three mini drinks, served with a numbered paper ticket.",
           "price": null,
-          "image": null
+          "image": "/images/menu/Admit-One.png"
         },
         {
           "id": "the-mirror-that-answers-late",
@@ -176,7 +176,7 @@
           "name": "Dawn Closing Cup",
           "description": "A last-order hot chocolate, served only in the final hour before close.",
           "price": null,
-          "image": null
+          "image": "/images/menu/Dawn-Closing-Cup.png"
         }
       ]
     }
